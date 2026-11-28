@@ -13,3 +13,6 @@ __unconfig*
 todos.json
 *.blend1
 
+
+# local Worker secrets (RESEND_API_KEY for the contact form)
+.dev.vars*

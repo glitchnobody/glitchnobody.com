@@ -6,21 +6,33 @@
 }
 
 :root {
-  --bg: #fafafa;
-  --fg: #171717;
+  --bg: #eee;
+  --fg: #000;
   --nav-bg: #fff;
   --nav-fg: #0a0a0a;
   --nav-line: rgb(0 0 0 / 0.1);
   --hero-poster: url("/hero/poster.webp");
+  --danger: #c4262b;
+  /* shades of the text colour, as on siddhantvij.com (the contact composer uses them) */
+  --fg-2: color-mix(in srgb, var(--fg) 88%, var(--bg));
+  --fg-3: color-mix(in srgb, var(--fg) 60%, var(--bg));
+  --line: color-mix(in srgb, var(--fg) 16%, transparent);
+  --field: color-mix(in srgb, var(--fg) 6%, transparent);
+  --tint: color-mix(in srgb, var(--fg) 8%, transparent);
+  --tint-strong: color-mix(in srgb, var(--fg) 14%, transparent);
+  --focus: color-mix(in srgb, var(--fg) 40%, transparent);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root[data-theme="dark"] {
-  --bg: #0a0a0a;
-  --fg: #ededed;
+  --bg: #121212;
+  --fg: #fff;
   --nav-bg: #000;
   --nav-fg: #fff;
   --nav-line: rgb(255 255 255 / 0.14);
   --hero-poster: url("/hero/poster-dark.webp");
+  --danger: #ff6369;
 }
 
 /* no scrollbars anywhere (the page still scrolls); this also means locking scroll during the
@@ -101,7 +113,7 @@ body {
   opacity: 0;
 }
 
-/* ---- shared page wrapper: content is at most 1500px wide with a side gutter (the hero card uses the same
+/* ---- shared page wrapper: content is at most 1400px wide with a side gutter (the hero card uses the same
    numbers in index.tsx, so the card and the sections below line up) ---- */
 :root {
   --gutter: 16px;
@@ -114,7 +126,7 @@ body {
 }
 
 .wrap {
-  width: min(100% - 2 * var(--gutter), 1500px);
+  width: min(100% - 2 * var(--gutter), 1400px);
   margin-inline: auto;
 }
 
@@ -149,7 +161,117 @@ body {
   box-shadow: 0 0 0 1px rgb(255 255 255 / calc(var(--p, 0) * 0.1));
 }
 
-/* Featured Work starts under the card's final bottom edge, so it rises into the gap as the card shrinks */
+/* the intro line's letters, coloured by scroll in index.tsx; data-s 3/2/1 is the blue / coral / amber edge, as in
+   the hero heading (heroTitle in scene.ts) */
+.reveal-text [data-l] {
+  color: color-mix(in srgb, var(--fg) 20%, transparent);
+  transition: color 0.2s;
+}
+.reveal-text [data-s="read"] { color: var(--fg); }
+.reveal-text [data-s="3"] { color: #498fff; }
+.reveal-text [data-s="2"] { color: #ff7a7a; }
+.reveal-text [data-s="1"] { color: #ffbc74; }
+
+/* a project tile, empty until there's work to show */
+.project {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+/* a plain underlined link in running text */
+.text-link {
+  color: var(--fg);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--fg) 25%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* the profile card in the design-process column (after a social profile): a plain cover, the photo overlapping it */
+.profile {
+  overflow: hidden;
+}
+.profile-cover {
+  aspect-ratio: 3 / 1;
+  background: color-mix(in srgb, var(--fg) 12%, var(--bg));
+}
+.profile-photo {
+  width: 96px;
+  height: 96px;
+  margin-top: -56px;
+  flex-shrink: 0;
+  border: 4px solid color-mix(in srgb, var(--fg) 6%, var(--bg)); /* the card's own colour, so the photo looks cut out of it */
+  border-radius: 22px;
+  object-fit: cover;
+}
+.profile-social {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--fg-2);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.profile-social svg {
+  width: 20px;
+  height: 20px;
+}
+.profile-social:hover {
+  background: var(--tint);
+  color: var(--fg);
+}
+.profile-contact {
+  height: 34px;
+  margin-left: 8px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-out), opacity 0.15s ease;
+}
+.profile-contact:hover {
+  opacity: 0.85;
+}
+.profile-contact:active {
+  transform: scale(0.97);
+}
+.profile-social:focus-visible,
+.profile-contact:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* the icon tile beside each live project: an outline icon on the page colour */
+.link-tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bg); /* the colour the pills used, a step off the card's tint */
+  color: var(--fg);
+}
+.link-tile svg {
+  width: 18px;
+  height: 18px;
+}
+/* the site's cat in place of a verified tick, in the text colour */
+.profile-badge {
+  width: 22px;
+  height: 18px;
+  background: currentColor;
+  mask: url("/logo.svg") center / contain no-repeat;
+}
+
+/* the intro line starts under the card's final bottom edge, so it rises into the gap as the card shrinks */
 .work {
   margin-top: calc(-1 * var(--card-gap, 0px));
 }
@@ -397,3 +519,142 @@ body {
 .notch a.notch-logo {
   color: var(--nav-fg);
 }
+
+/* ---- contact composer, from siddhantvij.com (global.css): laid out like an email (header, From / To / Subject /
+   Phone rows, body, Send). A centred card on desktop, a bottom drawer under 561px. Logic in components/contact.ts ---- */
+dialog.contact { width: min(600px, calc(100vw - 32px)); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--fg); font-weight: 300; overflow: visible; }   /* visible so the country list can open past the card edge */
+dialog.contact::backdrop { background: rgb(0 0 0 / 0.5); }
+dialog.contact:focus { outline: 0; }
+dialog.contact[open] { animation: contact-in 0.3s var(--ease-out); }
+dialog.contact[open]::backdrop { animation: contact-fade 0.3s var(--ease-out); }
+@keyframes contact-in { from { opacity: 0; filter: blur(4px); transform: translateY(6px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes contact-fade { from { opacity: 0; } }
+.contact form { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+.contact .title { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.contact .blurb { margin: 0; font-size: 0.875rem; line-height: 1.4; color: var(--fg-3); text-wrap: pretty; }
+.contact .x { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--fg-3); cursor: pointer; transition: color 0.2s; }
+.contact .x svg { width: 20px; height: 20px; }
+.contact .x:hover { color: var(--fg); }
+.contact .x:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.contact .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* honeypot for bots */
+.mhead { display: flex; align-items: flex-start; gap: 10px; padding-right: 44px; margin-bottom: 4px; }
+.mhead .hico { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--fg); }
+.mtxt { min-width: 0; }
+.contact .mhead .title { padding: 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+.contact .msub { margin: -6px 0 4px; font-size: 0.875rem; line-height: 1.4; color: var(--fg-3); text-wrap: pretty; }
+.mrow { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.mrow .k { flex: none; width: 60px; font-size: 0.9375rem; color: var(--fg-3); }
+.mrow > input { min-width: 0; flex: 1; height: 40px; padding: 0 12px; border: 1px solid transparent; border-radius: 8px; background: var(--tint); color: var(--fg); font: inherit; font-size: 1rem; outline: 0; transition: border-color 0.15s ease, background-color 0.15s ease; }   /* 16px stops iOS zooming into the field */
+.mrow > input:focus { border-color: var(--focus); background: var(--field); }
+.mrow > input::placeholder, .contact .body::placeholder { color: var(--fg-3); opacity: 1; }
+
+/* the recipient chip */
+.contact .pill { display: inline-flex; align-items: center; gap: 8px; min-width: 0; height: 32px; padding: 0 4px 0 10px; border-radius: 8px; background: var(--tint); font-size: 0.9375rem; font-weight: 500; color: var(--fg); }
+.pill .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill .av { flex: none; width: 15px; height: 15px; color: var(--fg-3); }
+.contact .copy { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--fg-3); cursor: pointer; }
+.contact .copy svg { grid-area: 1 / 1; width: 15px; height: 15px; }
+.contact .copy .check, .contact .copy.done .clip { display: none; }
+.contact .copy.done .check { display: block; }
+.contact .copy.done { color: var(--fg); }
+.contact .copy:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* "Copied" floats up out of the copy button and fades */
+.contact .pop { position: absolute; left: 50%; bottom: 100%; margin-bottom: 2px; font-size: 0.75rem; font-weight: 500; line-height: 1; color: var(--fg); white-space: nowrap; pointer-events: none; animation: copied-move 1.6s var(--ease-out) forwards, copied-fade 1.6s linear forwards; }
+@keyframes copied-move { from { transform: translate(-50%, 8px); } to { transform: translate(-50%, -56px); } }
+@keyframes copied-fade { 0% { opacity: 0; filter: blur(0); } 10% { opacity: 1; filter: blur(0); } 100% { opacity: 0; filter: blur(1.5px); } }
+.client { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 8px; background: var(--tint); color: var(--fg-2); font-size: 0.9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.client svg { width: 14px; height: 14px; }
+@media (hover: hover) { .client:hover { background: var(--tint-strong); color: var(--fg); } }
+.client:focus-visible { outline: 2px solid var(--focus); }
+
+/* country picker */
+.cc { position: relative; flex: none; }
+.cc-btn { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 12px; border: 1px solid transparent; border-radius: 8px; background: var(--tint); color: var(--fg); font: inherit; font-size: 1rem; cursor: pointer; }
+.cc-btn:focus-visible, .cc-btn[aria-expanded=true] { outline: 0; border-color: var(--focus); }
+.cc-btn .fl { font-size: 1.125rem; line-height: 1; }
+.cc-btn .chev { flex: none; width: 18px; height: 18px; color: var(--fg-3); transition: transform 0.2s var(--ease-out); }
+.cc-btn[aria-expanded=true] .chev { transform: rotate(180deg); }
+.cc-pop { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; display: flex; flex-direction: column; width: 280px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); transform-origin: top left; animation: pop-open 0.16s var(--ease-out); }
+@keyframes pop-open { from { opacity: 0; transform: scale(0.96) translateY(-4px); } }
+.cc-pop[hidden] { display: none; }
+.contact .cc-q { height: 36px; margin: 0 0 6px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: var(--fg); font: inherit; font-size: 0.9375rem; }
+.contact .cc-q:focus { outline: 0; border-color: var(--focus); }
+.cc-q::-webkit-search-cancel-button { display: none; }
+.cc-pop ul { margin: 0; padding: 0; list-style: none; max-height: 232px; overflow-y: auto; overscroll-behavior: contain; }
+.cc-pop li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; font-size: 0.9375rem; line-height: 1.2; color: var(--fg-2); cursor: pointer; }
+.cc-pop li .fl { flex: none; width: 22px; font-size: 1.125rem; text-align: center; }
+.cc-pop li .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-pop li .dc { flex: none; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.cc-pop li[aria-selected=true] { color: var(--fg); font-weight: 500; }
+.cc-pop li.on, .cc-pop li:hover { background: var(--tint); }
+.cc-pop li.none { justify-content: center; color: var(--fg-3); cursor: default; }
+.cc-pop li.none:hover { background: none; }
+
+.contact .body { display: block; width: 100%; min-height: 180px; margin-top: 4px; padding: 16px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--fg); font: inherit; font-size: 1rem; line-height: 1.6; resize: none; outline: 0; }
+.contact .status { margin: 0; padding: 0; min-height: 1.25rem; font-size: 0.875rem; line-height: 1.25; color: color-mix(in srgb, var(--fg) 70%, var(--bg)); }
+.contact .status:empty { display: none; }
+.contact .actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 16px 0 env(safe-area-inset-bottom); border-top: 1px solid var(--line); }
+.social { display: flex; align-items: center; gap: 2px; min-width: 0; font-size: 0.875rem; color: var(--fg-3); }
+.social span { margin-right: 6px; }
+.social a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--fg-2); }
+.social a svg { width: 18px; height: 18px; }
+@media (hover: hover) { .social a:hover { background: var(--tint); color: var(--fg); } }
+.social a:focus-visible { outline: 2px solid var(--focus); }
+.contact .actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 24px; border: 1px solid var(--fg); border-radius: 8px; background: var(--fg); color: var(--bg); font: inherit; font-size: 1rem; font-weight: 500; cursor: pointer; }
+.contact .actions button:disabled { opacity: 0.5; cursor: default; }
+:is(.contact .actions button, .cc-btn, .client, .social a, .contact .copy) { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.16s var(--ease-out); }
+:is(.contact .actions button, .cc-btn, .client, .social a, .contact .copy):active { transform: scale(0.97); }
+
+/* invalid or empty fields: red outline, red text, and the placeholder turns into the error (contact.ts) */
+.contact .bad, .mrow > input.bad:focus { border-color: var(--danger) !important; color: var(--danger); }
+.mrow > input.bad::placeholder, .contact .body.bad::placeholder { color: var(--danger); }
+.contact .body.bad { outline: 1px solid var(--danger); outline-offset: -1px; border-radius: 8px; }
+
+/* loading: spinner in the button while the request is out */
+.contact form[data-state=loading] [type=submit]::before { content: ""; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; }
+.contact form[data-state=loading] input, .contact form[data-state=loading] textarea, .contact form[data-state=loading] .cc { opacity: 0.6; pointer-events: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* error: a red notice above the button, which becomes "Try again" */
+.contact form[data-state=error] .status, .contact form[data-state=invalid] .status { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--danger); border-radius: 8px; background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+.contact form[data-state=error] .status::before, .contact form[data-state=invalid] .status::before { content: "!"; flex: none; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--danger); color: var(--bg); font-size: 0.6875rem; font-weight: 700; }
+.contact form[data-state=error] { animation: shake 0.35s var(--ease-out); }
+@keyframes shake { 20% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 80% { transform: translateX(-2px); } }
+
+/* success: the composer is replaced by a confirmation */
+.contact .sent { display: none; flex-direction: column; align-items: center; gap: 6px; padding: 32px 0; text-align: center; }
+.contact .ok { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 8px; border-radius: 50%; background: var(--fg); color: var(--bg); animation: pop-in 0.4s var(--ease-out); }
+.contact .ok svg { width: 24px; height: 24px; }
+@keyframes pop-in { from { transform: scale(0.5); opacity: 0; } }
+.contact form[data-state=success] > :not(.sent):not(.mhead) { display: none; }
+.contact form[data-state=success] .sent { display: flex; }
+
+/* phones: a bottom drawer that slides up (and back down on close); --vvh and --kb follow the on-screen keyboard */
+@media (max-width: 560px) {
+  dialog.contact {
+    width: 100%; max-width: 100%; height: calc(var(--vvh, 100dvh) - 24px); max-height: calc(var(--vvh, 100dvh) - 24px); margin: auto 0 var(--kb, 0px);
+    overflow-y: auto; overscroll-behavior: contain;
+    border: 0; border-top: 1px solid var(--line); border-radius: 20px 20px 0 0;
+    transform: translateY(100%);
+    transition: transform 0.35s var(--ease-drawer), overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+  }
+  dialog.contact[open] { transform: none; animation: none; }
+  dialog.contact::backdrop { opacity: 0; transition: opacity 0.35s var(--ease-out), overlay 0.35s allow-discrete, display 0.35s allow-discrete; }
+  dialog.contact[open]::backdrop { opacity: 1; animation: none; }
+  @starting-style {
+    dialog.contact[open] { transform: translateY(100%); }
+    dialog.contact[open]::backdrop { opacity: 0; }
+  }
+  dialog.contact::before { content: ""; display: block; width: 36px; height: 4px; margin: 8px auto 0; border-radius: 2px; background: var(--tint-strong); }   /* drag-handle look */
+  .contact form { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .client { width: 32px; padding: 0; justify-content: center; }   /* the link shrinks to its arrow so the pill fits */
+  .client span { display: none; }
+  .cc-pop { width: min(280px, calc(100vw - 80px)); }
+  .mrow { flex-wrap: wrap; row-gap: 4px; }
+  .mrow .k { width: 100%; font-size: 0.875rem; }   /* the label sits above its field */
+  .contact .x { top: 30px; }   /* clears the drawer handle */
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.contact, dialog.contact::backdrop, .contact .pop, .contact .ok, .cc-pop, .contact form { animation: none !important; transition: none !important; }
+}
+a[data-open] { cursor: pointer; }

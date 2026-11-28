@@ -24,6 +24,9 @@ After adding a dependency, restart the dev server (Vite re-optimises deps).
 - `src/components/hero/cables.ts` — wires between floating parts (shaped in the vertex shader)
 - `src/components/hero/HeroScene.tsx` — loader count and handoff to the scene
 - `src/components/theme.ts` — light/dark toggle (site-wide View Transition sweep)
+- `src/components/ContactDialog.tsx` + `contact.ts` — the "New message" composer ported from siddhantvij.com; anything
+  with `data-open="contact"` opens it. It posts to `src/routes/api/contact.ts`, which mails through Resend (needs the
+  `RESEND_API_KEY` secret; `CONTACT_TO`/`CONTACT_FROM` are vars in `wrangler.jsonc`). `api/country.ts` picks the phone code
 - `public/robots.txt`, `public/sitemap.xml`, `public/og.png` — SEO; the sitemap lists `/` only
 - `public/hero/scene.glb` — the model, exported from `blender/hero.blend` and compressed with
   `npx @gltf-transform/cli meshopt`

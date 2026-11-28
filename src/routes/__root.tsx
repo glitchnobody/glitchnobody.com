@@ -13,7 +13,7 @@ import appCss from '../styles.css?url'
 const THEME_INIT_SCRIPT = `try{if(localStorage.getItem('theme')==='dark'){document.documentElement.dataset.theme='dark';document.documentElement.style.colorScheme='dark'}}catch(e){}`
 
 const SITE = 'https://glitchnobody.com'
-const TITLE = 'GlitchNobody — Siddhant Vij, Product Designer and Developer'
+const TITLE = 'GlitchNobody | Siddhant Vij, Product Designer and Developer'
 const DESCRIPTION = 'Creating products that make people think, “Why didn’t this exist before?”'
 
 export const Route = createRootRoute({
@@ -29,7 +29,7 @@ export const Route = createRootRoute({
       { title: TITLE },
       { name: 'description', content: DESCRIPTION },
       { name: 'author', content: 'Siddhant Vij' },
-      { name: 'theme-color', content: '#fafafa' },
+      { name: 'theme-color', content: '#eeeeee' },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: 'GlitchNobody' },
       { property: 'og:title', content: TITLE },

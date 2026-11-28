@@ -403,8 +403,8 @@ export async function createHero(
     return mat
   }
 
-  const uBg = tc('#fafafa', '#0a0a0a')
-  const uLine = tc('#171717', '#ededed')
+  const uBg = tc('#eeeeee', '#121212')
+  const uLine = tc('#000000', '#ffffff')
   const ground = {
     uDeep: tc('#4a8a36', '#0f3038'), // sunlit
     uMid: tc('#86b146', '#17454a'),
@@ -1055,7 +1055,7 @@ export async function createHero(
       ],
     }),
     {
-      uInk: tc('#171717', '#ededed'),
+      uInk: tc('#000000', '#ffffff'),
       uBlue: rgb('#498fff'),
       uCoral: rgb('#ff7a7a'),
       uAmber: rgb('#ffbc74'),
@@ -1248,7 +1248,7 @@ export async function createHero(
     const scale = Math.min(72, Math.max(36, w * 0.06)) / TH1
     const pxW = titleCanvas.width * scale
     const pxH = titleCanvas.height * scale
-    const topPx = Math.min(150, Math.max(80, h * 0.135)) + h * 0.07 - TPAD * scale // sits just above the ridge, so the rising hills can cover it on scroll
+    const topPx = Math.min(150, Math.max(80, h * 0.135)) + h * 0.02 - TPAD * scale // sits just above the ridge, so the rising hills can cover it on scroll
     const d = rayFrom(eye, CLOSE.tgt, 0, 1 - (2 * (topPx + pxH / 2)) / h)
     const k = (TITLE_Z - eye[2]) / d[2]
     const perPx = (2 * (eye[2] - TITLE_Z) * tanHalf) / h
