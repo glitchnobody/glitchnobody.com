@@ -658,3 +658,90 @@ dialog.contact[open]::backdrop { animation: contact-fade 0.3s var(--ease-out); }
   dialog.contact, dialog.contact::backdrop, .contact .pop, .contact .ok, .cc-pop, .contact form { animation: none !important; transition: none !important; }
 }
 a[data-open] { cursor: pointer; }
+
+/* ---- case study pages (/work/$project), after calebwu.ca ---- */
+.media-box {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+  color: var(--fg-3);
+  text-align: center;
+}
+
+.media-box > span {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.media-box > small {
+  max-width: 28ch;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: var(--fg-3);
+  text-decoration: none;
+}
+
+.case-back:hover { color: var(--fg); }
+
+/* fixed left column: back link + section index (hidden until there is room beside the 930px column) */
+.case-index {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .case-index {
+    position: fixed;
+    z-index: 10;
+    top: 80px;
+    left: 48px;
+    display: block;
+    width: 170px;
+  }
+
+  .case-back-inline { display: none; }
+
+  .case-index ul {
+    margin-top: 48px;
+    display: grid;
+    gap: 14px;
+  }
+}
+
+.case-index a:not(.case-back) {
+  font-size: 1rem;
+  color: var(--fg-3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.case-index a[data-active="true"],
+.case-index a:not(.case-back):hover { color: var(--fg); }
+
+/* a project tile on the home grid: the title sits bottom-left until there are cover images */
+.project-link {
+  display: flex;
+  align-items: flex-end;
+  padding: 20px 24px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+@media (hover: hover) {
+  .project-link:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+}

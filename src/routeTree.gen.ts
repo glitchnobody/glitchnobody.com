@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiCountryRouteImport } from './routes/api/country'
+import { Route as WorkProjectRouteImport } from './routes/work.$project'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const ApiCountryRoute = ApiCountryRouteImport.update({
   path: '/api/country',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkProjectRoute = WorkProjectRouteImport.update({
+  id: '/work/$project',
+  path: '/work/$project',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/api/contact': typeof ApiContactRoute
   '/api/country': typeof ApiCountryRoute
+  '/work/$project': typeof WorkProjectRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/api/contact': typeof ApiContactRoute
   '/api/country': typeof ApiCountryRoute
+  '/work/$project': typeof WorkProjectRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/api/contact': typeof ApiContactRoute
   '/api/country': typeof ApiCountryRoute
+  '/work/$project': typeof WorkProjectRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/contact' | '/api/country'
+  fullPaths: '/' | '/api/contact' | '/api/country' | '/work/$project'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/contact' | '/api/country'
-  id: '__root__' | '/' | '/api/contact' | '/api/country'
+  to: '/' | '/api/contact' | '/api/country' | '/work/$project'
+  id: '__root__' | '/' | '/api/contact' | '/api/country' | '/work/$project'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ApiContactRoute: typeof ApiContactRoute
   ApiCountryRoute: typeof ApiCountryRoute
+  WorkProjectRoute: typeof WorkProjectRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCountryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/$project': {
+      id: '/work/$project'
+      path: '/work/$project'
+      fullPath: '/work/$project'
+      preLoaderRoute: typeof WorkProjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApiContactRoute: ApiContactRoute,
   ApiCountryRoute: ApiCountryRoute,
+  WorkProjectRoute: WorkProjectRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

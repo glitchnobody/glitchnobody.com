@@ -1,13 +1,13 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import HeroScene from '../components/hero/HeroScene'
 import type { Stage } from '../components/hero/HeroScene'
 import { Icon } from '@iconify/react'
 import ThemeToggle from '../components/ThemeToggle'
 import ContactDialog from '../components/ContactDialog'
-import { CONTACT_EMAIL } from '../components/contact'
-import { arrowUpRight, chevronDown, flask, instagram, linkedin, moon, sun, xLogo } from '../components/icons'
-import { toggleTheme } from '../components/theme'
+import SiteNav from '../components/SiteNav'
+import { PROJECTS } from '../work/projects'
+import { arrowUpRight, chevronDown, flask, instagram, linkedin, xLogo } from '../components/icons'
 
 export const Route = createFileRoute('/')({
   // the 3D model starts downloading with the page, not once the scene's code has loaded
@@ -117,24 +117,7 @@ function App() {
     <main ref={mainEl}>
       <ThemeToggle />
       {/* Header after getuni.co: a black notch that opens out to full width, then its contents fade in. */}
-      <nav ref={navEl} data-open="false" aria-label="Main" className="notch glass">
-        <a href="/" className="notch-item notch-logo" aria-label="GlitchNobody, home" />
-        <div className="notch-item flex items-center gap-3.5 text-[13px] font-medium min-[420px]:gap-5 sm:gap-7">
-          <a href="#work">Work</a>
-          <a href="#writings">Writings</a>
-          <a href="#about">About</a>
-        </div>
-        <div className="notch-item flex items-center gap-1.5">
-          <button type="button" className="notch-theme" onClick={toggleTheme} aria-label="Switch colour mode">
-            {/* the icon shown is picked by the theme in CSS, so it never mismatches after a reload */}
-            <Icon icon={sun} className="theme-sun" aria-hidden="true" />
-            <Icon icon={moon} className="theme-moon" aria-hidden="true" />
-          </button>
-          <a href={`mailto:${CONTACT_EMAIL}`} data-open="contact" className="notch-cta">
-            Contact
-          </a>
-        </div>
-      </nav>
+      <SiteNav navRef={navEl} open={false} />
       <section ref={scroller} className="scroller">
         <div ref={stageEl} className="stage">
           <div className="card-shadow" />
@@ -222,9 +205,17 @@ function App() {
             {/* project placeholders: one column on phones; from 768px a 3-column grid where each row pairs a one-third
                 tile with a two-thirds one, alternating sides. The wide tile is 4:3 and sets the row's height */}
             <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
-              {Array.from({ length: 6 }, (_, i) => (
-                <div key={i} className={`project aspect-[4/3] ${i % 4 === 1 || i % 4 === 2 ? 'md:col-span-2' : 'md:aspect-auto'}`} />
-              ))}
+              {Array.from({ length: 6 }, (_, i) => {
+                const cls = `project aspect-[4/3] ${i % 4 === 1 || i % 4 === 2 ? 'md:col-span-2' : 'md:aspect-auto'}`
+                const pr = PROJECTS[i] // the sixth tile stays empty until there is a sixth project
+                return pr ? (
+                  <Link key={i} to="/work/$project" params={{ project: pr.slug }} className={`${cls} project-link`}>
+                    {pr.title}
+                  </Link>
+                ) : (
+                  <div key={i} className={cls} />
+                )
+              })}
             </div>
           </div>
         </div>
