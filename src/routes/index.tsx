@@ -35,6 +35,7 @@ function App() {
   // scroll position the router restores, while the scene builds and animates into place.
   const returning = useRef(typeof document !== 'undefined' && document.documentElement.dataset.intro === 'skip').current
   const settleFrom = useRef(0) // when a returning scene started easing from its top pose to the scroll position
+  const hashed = useRef(false) // the first layout tick has run (and re-scrolled to a #section link)
 
   // The page does not scroll until the intro has played.
   useEffect(() => {
@@ -128,7 +129,17 @@ function App() {
     }
     // first tick before paint, but after the commit's other effects (the router's scroll restoration among them)
     let dead = false
-    queueMicrotask(() => dead || tick(performance.now()))
+    queueMicrotask(() => {
+      if (dead) return
+      // A link to a section (e.g. a case study's Home → #projects): the router scrolled to it before this first tick
+      // sized the card, which moves the sections. If the target sits where that scroll put it (not where a restored
+      // scroll position left it), put it there again once the layout is final.
+      const target = returning && !hashed.current && location.hash ? document.getElementById(location.hash.slice(1)) : null
+      const placed = target && Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop)) < 2
+      hashed.current = true
+      tick(performance.now())
+      if (placed) target.scrollIntoView()
+    })
     return () => {
       dead = true
       cancelAnimationFrame(raf)
@@ -174,7 +185,8 @@ function App() {
             ))}
           </p>
           {/* design process beside the projects (after jkane.co): stacked until 1024px, then a sticky column on the left */}
-          <div className="mt-16 grid gap-10 text-left sm:mt-24 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-6 xl:grid-cols-[400px_minmax(0,1fr)]">
+          {/* id: the case studies' Home links come back here (scroll-mt clears the fixed header) */}
+          <div id="projects" className="mt-16 grid scroll-mt-24 grid-cols-1 gap-10 text-left sm:mt-24 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-6 xl:grid-cols-[400px_minmax(0,1fr)]">
             <aside className="lg:sticky lg:top-24 lg:self-start">
               {/* a social-profile card: cover, photo, socials and Contact (opens the composer), name, bio, live projects */}
               <div className="profile project">
@@ -226,7 +238,7 @@ function App() {
             </aside>
             {/* project placeholders: one column on phones; from 768px a 3-column grid where each row pairs a one-third
                 tile with a two-thirds one, alternating sides. The wide tile is 4:3 and sets the row's height */}
-            <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
               {Array.from({ length: 6 }, (_, i) => {
                 const cls = `project aspect-[4/3] ${i % 4 === 1 || i % 4 === 2 ? 'md:col-span-2' : 'md:aspect-auto'}`
                 const pr = PROJECTS[i] // the sixth tile stays empty until there is a sixth project

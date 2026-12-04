@@ -34,7 +34,7 @@ export default function CaseStudy({ project: p }: { project: Project }) {
     <div className="pb-32 pt-28 sm:pt-36">
       {/* from 1280px a fixed left column; below that the back link sits at the top of the page */}
       <aside className="case-index">
-        <Link to="/" className="case-back">
+        <Link to="/" hash="projects" className="case-back">
           <span aria-hidden="true">↩</span> Home
         </Link>
         <ul>
@@ -49,7 +49,7 @@ export default function CaseStudy({ project: p }: { project: Project }) {
       </aside>
 
       <article className="mx-auto w-[min(100%-2*var(--gutter),930px)]">
-        <Link to="/" className="case-back case-back-inline mb-8">
+        <Link to="/" hash="projects" className="case-back case-back-inline mb-8">
           <span aria-hidden="true">↩</span> Home
         </Link>
 
