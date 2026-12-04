@@ -43,6 +43,11 @@ After adding a dependency, restart the dev server (Vite re-optimises deps).
 - Theme colours are CSS variables in `src/styles.css`; scene colours are `tc(day, night)`
   pairs in `scene.ts`, written to `material.data` by `bind()`.
 - Respect `prefers-reduced-motion`: no intro animation, no scroll story, instant theme switch.
+- The intro plays once per page load. Once the heading comes in (or on a back/forward load, set by the
+  inline script in `__root.tsx`) `<html>` gets `data-intro="skip"`: later home visits hide the loader,
+  keep the header open, keep the restored scroll, and the scene starts as the wireframe and wipes in over
+  `RETURN_WIPE` (`HeroScene.tsx`) while `index.tsx` eases the camera to the scroll pose over the same time.
+  Site links must be router `<Link>`s, or the page reloads and the intro replays.
 - Outlines are inverted hulls (a child mesh per outlined part); in dev, StrictMode mounts the
   hero twice, so each scene draws on its own canvas (two pixi apps can't share a context).
 - Node names in the GLB are part of the contract (`Float_*` float on scroll, `Ground_*` and

@@ -10,7 +10,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import appCss from '../styles.css?url'
 
 // Light unless dark was chosen (Alt/Option + D); set before paint so there is no flash.
-const THEME_INIT_SCRIPT = `try{if(localStorage.getItem('theme')==='dark'){document.documentElement.dataset.theme='dark';document.documentElement.style.colorScheme='dark'}}catch(e){}`
+const THEME_INIT_SCRIPT = `try{if(localStorage.getItem('theme')==='dark'){document.documentElement.dataset.theme='dark';document.documentElement.style.colorScheme='dark'}if(performance.getEntriesByType('navigation')[0]?.type==='back_forward')document.documentElement.dataset.intro='skip'}catch(e){}`
 
 const SITE = 'https://glitchnobody.com'
 const TITLE = 'GlitchNobody | Siddhant Vij, Product Designer and Developer'

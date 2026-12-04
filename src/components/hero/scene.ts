@@ -351,7 +351,7 @@ export type HeroStage = 'wire' | 'reveal' | 'done'
  */
 export async function createHero(
   host: HTMLCanvasElement,
-  opts: { onProgress: (p: number) => void; onStage: (s: HeroStage) => void; scroll: { smooth: number } },
+  opts: { onProgress: (p: number) => void; onStage: (s: HeroStage) => void; scroll: { smooth: number }; returnWipe?: number },
 ) {
   const desktop = matchMedia('(hover: hover) and (pointer: fine)').matches
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1097,7 +1097,12 @@ export async function createHero(
   applyTheme()
 
   // ---- state ----
-  let t = still ? ZOOM_END : 0 // intro clock; it only runs once start() is called
+  // Returning to the page (returnWipe, in seconds): no loader or zoom. The scene starts as the wireframe at the
+  // intro's end pose, and the colour wipe and heading play from there, faster, while the page eases the camera to
+  // its scroll position over the same time.
+  const back = !still && !!opts.returnWipe
+  const pace = back ? (REVEAL_END - REVEAL_START) / opts.returnWipe! : 1
+  let t = still ? ZOOM_END : back ? REVEAL_START : 0 // intro clock; it only runs once start() is called
   let started = false
   let revealed = false
   let finished = false
@@ -1280,13 +1285,13 @@ export async function createHero(
     warm--
 
     if (!still) {
-      if (started) t += dt
+      if (started) t += dt * pace
       time += dt
     }
     if (started && !revealed && t >= TITLE_AT) {
       revealed = true
       revealAt = time
-      opts.onStage('reveal')
+      if (!back) opts.onStage('reveal') // a returning page is already 'done'
     }
     if (started && !finished && t >= ZOOM_END) {
       finished = true
@@ -1300,7 +1305,7 @@ export async function createHero(
       f.obj.position.set(p[0], p[1] + Math.sin(time * 0.7 + f.phase) * 0.1 * s, p[2])
       f.obj.rotation.set(f.spin[0] * s + Math.sin(time * 0.5 + f.phase) * 0.06 * s, f.spin[1] * s, f.spin[2] * s)
     }
-    cables.update(s, canvas.clientHeight * pixelRatio)
+    cables.update(s, shared.uRes[1]) // the drawing height in pixels, kept by resize(): no layout read per frame
     steamMat.data.uMug = worldOf(mugNode, MUG_OFFSET)
     catHead = worldOf(pcNode, CAT_OFFSET)
 
@@ -1317,13 +1322,13 @@ export async function createHero(
     title.position.y = titleHome
 
     // camera: intro zoom, then pointer parallax around the target
-    const k = zoom(t)
+    const k = back ? 1 : zoom(t)
     let pos = mix3(fit(WIDE), fit(CLOSE), k)
     let tgt = mix3(WIDE.tgt, CLOSE.tgt, k)
     const far = aspect < 1 ? FAR_PORTRAIT : FAR
     pos = mix3(pos, fit(far), s)
     tgt = mix3(tgt, far.tgt, s)
-    const active = hovering && t > ZOOM_END
+    const active = hovering && (back || t > ZOOM_END)
     const ease = 1 - Math.exp(-dt * 4)
     parallax.x = lerp(parallax.x, active ? pointer.x : 0, ease)
     parallax.y = lerp(parallax.y, active ? pointer.y : 0, ease)
@@ -1398,7 +1403,10 @@ export async function createHero(
   const start = () => {
     started = true
     opts.onStage('wire')
-    if (still) {
+    if (back) {
+      finished = true
+      opts.onStage('done') // the page is free to scroll while the wipe plays
+    } else if (still) {
       // nothing animates: the heading simply appears, and the page is free to scroll
       revealed = true
       revealAt = -99

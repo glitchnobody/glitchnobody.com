@@ -84,6 +84,26 @@ body {
   }
 }
 
+/* the intro has played (or this is a back/forward load): no intro and no loader; the scene comes in as a wireframe */
+[data-intro="skip"] .hero-loader {
+  display: none;
+}
+
+/* ...the scene shows the moment it is built (its first frame is the wireframe, on the page's colour)... */
+[data-intro="skip"] .hero canvas {
+  transition: none;
+}
+
+/* ...and the header is simply open, so it does not replay its opening between pages */
+[data-intro="skip"] .notch {
+  clip-path: inset(0 0 round 16px);
+  opacity: 1;
+}
+[data-intro="skip"] .notch .notch-item {
+  opacity: 1;
+  transition: opacity 0.4s ease-out 0.45s; /* as when opened: on the first visit this is set as the header opens */
+}
+
 .hero-loader {
   position: absolute;
   inset: 0;

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { Fragment, useEffect, useRef, useState } from 'react'
-import HeroScene from '../components/hero/HeroScene'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import HeroScene, { RETURN_WIPE } from '../components/hero/HeroScene'
 import type { Stage } from '../components/hero/HeroScene'
 import { Icon } from '@iconify/react'
 import ThemeToggle from '../components/ThemeToggle'
@@ -16,6 +16,7 @@ export const Route = createFileRoute('/')({
 })
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
+const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2)
 
 const INTRO = 'I’m a product designer and developer with 6+ years of experience building experiences people want to keep coming back to.'
 const INTRO_BAND = 6 // letters in the coloured edge (blue, coral, amber) between the read and unread text
@@ -30,26 +31,36 @@ function App() {
   const introEl = useRef<HTMLParagraphElement>(null)
   // shared with the 3D scene: how far through the scroll story we are, 0-1, damped
   const scroll = useRef({ smooth: 0 }).current
+  // Back on the home page after the intro has played (see HeroScene): the page is shown as it was left, at the
+  // scroll position the router restores, while the scene builds and animates into place.
+  const returning = useRef(typeof document !== 'undefined' && document.documentElement.dataset.intro === 'skip').current
+  const settleFrom = useRef(0) // when a returning scene started easing from its top pose to the scroll position
 
   // The page does not scroll until the intro has played.
   useEffect(() => {
     history.scrollRestoration = 'manual'
-    window.scrollTo(0, 0)
-  }, [])
+    if (!returning) window.scrollTo(0, 0)
+  }, [returning])
   useEffect(() => {
     const html = document.documentElement
-    html.style.overflow = stage === 'done' ? '' : 'hidden'
+    html.style.overflow = stage === 'done' || returning ? '' : 'hidden'
     return () => {
       html.style.overflow = ''
     }
-  }, [stage])
+  }, [stage, returning])
 
-  useEffect(() => {
+  // a layout effect: its first tick runs before paint, so a returning page never shows a frame with the wrong card
+  useLayoutEffect(() => {
     // touch screens get a 4:5 portrait card instead of the 16:11 one
     const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     let cardKey = ''
     let introKey = -1
+    const letters = introEl.current?.querySelectorAll<HTMLElement>('[data-l]') ?? []
+    // per-frame flags, written only when they change
+    const flag = (el: HTMLElement | null, key: string, on: boolean) => {
+      if (el && el.dataset[key] !== String(on)) el.dataset[key] = String(on)
+    }
     let raf = 0
     let last = performance.now()
     const tick = (now: number) => {
@@ -61,10 +72,17 @@ function App() {
       const st = stageEl.current
       if (!el || !main || !st) return
       const H = st.offsetHeight // the pinned stage (100svh): one screen of scroll runs the whole sequence
-      const scrolled = stage !== 'done' ? 0 : Math.max(0, -el.getBoundingClientRect().top)
+      const scrolled = stage === 'done' || returning ? Math.max(0, -el.getBoundingClientRect().top) : 0
       // one progress value runs the card shrink and the scene's camera and float: 0 to 1 over one screen
       const raw = clamp01(scrolled / H)
-      scroll.smooth += (raw - scroll.smooth) * (1 - Math.exp(-dt * 7))
+      // The scene follows it damped, from when it is in: a returning scene starts at the top pose and eases to here.
+      if (stage === 'done') {
+        if (returning && !settleFrom.current) settleFrom.current = now
+        const settle = returning ? (now - settleFrom.current) / 1000 / RETURN_WIPE : 1
+        // a returning scene eases from its top pose in step with the colour wipe, then follows the scroll as usual
+        if (settle < 1) scroll.smooth = raw * easeInOut(settle)
+        else scroll.smooth += (raw - scroll.smooth) * (1 - Math.exp(-dt * 7))
+      }
       if (Math.abs(raw - scroll.smooth) < 0.0004) scroll.smooth = raw
       {
         // the card's final rect: the page wrapper's width (max 1400px, gutter 16px, or 60px from 640px up; see
@@ -91,7 +109,6 @@ function App() {
       // Read letters are ink, the edge runs blue / coral / amber (as the hero heading), unread ones are faint.
       const intro = introEl.current
       if (intro) {
-        const letters = intro.querySelectorAll<HTMLElement>('[data-l]')
         const n = letters.length
         const vh = window.innerHeight
         const prog = still ? 1 : clamp01((vh * 0.85 - intro.getBoundingClientRect().top) / (vh * 0.5))
@@ -105,13 +122,18 @@ function App() {
         }
       }
       // the header opens out of the notch as the heading reveals, then stays
-      if (navEl.current) navEl.current.dataset.open = String(stage === 'reveal' || stage === 'done')
+      flag(navEl.current, 'open', stage === 'reveal' || stage === 'done')
       // the scroll hint shows once the intro is over, until scrolling starts
-      if (hintEl.current) hintEl.current.dataset.show = String(stage === 'done' && scrolled < 40)
+      flag(hintEl.current, 'show', stage === 'done' && scrolled < 40)
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [stage, scroll])
+    // first tick before paint, but after the commit's other effects (the router's scroll restoration among them)
+    let dead = false
+    queueMicrotask(() => dead || tick(performance.now()))
+    return () => {
+      dead = true
+      cancelAnimationFrame(raf)
+    }
+  }, [stage, scroll, returning])
 
   return (
     <main ref={mainEl}>
