@@ -7,6 +7,7 @@ import ThemeToggle from '../components/ThemeToggle'
 import ContactDialog from '../components/ContactDialog'
 import SiteNav from '../components/SiteNav'
 import { PROJECTS } from '../work/projects'
+import ProjectCover from '../components/work/ProjectCover'
 import { arrowUpRight, chevronDown, flask, instagram, linkedin, xLogo } from '../components/icons'
 
 export const Route = createFileRoute('/')({
@@ -242,7 +243,9 @@ function App() {
               {Array.from({ length: 6 }, (_, i) => {
                 const cls = `project aspect-[4/3] ${i % 4 === 1 || i % 4 === 2 ? 'md:col-span-2' : 'md:aspect-auto'}`
                 const pr = PROJECTS[i] // the sixth tile stays empty until there is a sixth project
-                return pr ? (
+                return pr?.cover ? (
+                  <ProjectCover key={i} project={pr} className={cls} />
+                ) : pr ? (
                   <Link key={i} to="/work/$project" params={{ project: pr.slug }} className={`${cls} project-link`}>
                     {pr.title}
                   </Link>

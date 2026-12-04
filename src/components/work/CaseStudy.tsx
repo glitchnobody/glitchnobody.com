@@ -8,7 +8,7 @@ import MediaBox from './MediaBox'
 const Row = ({ row, nums }: { row: Box[]; nums: number[] }) => (
   <div className="grid gap-4 sm:gap-6 sm:[grid-template-columns:var(--cols)]" style={{ '--cols': row.map((b) => `${b.w ?? 1}fr`).join(' ') } as React.CSSProperties}>
     {row.map((b, i) => (
-      <MediaBox key={i} n={nums[i]} ratio={b.ratio} caption={b.caption} note={b.note} />
+      <MediaBox key={i} n={nums[i]} {...b} />
     ))}
   </div>
 )
@@ -54,7 +54,7 @@ export default function CaseStudy({ project: p }: { project: Project }) {
         </Link>
 
         <section id="intro" className="scroll-mt-32">
-          <MediaBox n={1} ratio="1" className="w-16" />
+          <MediaBox n={1} ratio="1" className="w-16" src={p.logo} mock="cover" alt={`${p.title} logo`} />
           <div className="mt-16 grid gap-10 sm:mt-20 sm:grid-cols-[minmax(0,1fr)_240px] sm:gap-16">
             <div>
               <h1 className="text-[1.375rem] font-medium tracking-tight">{p.title}</h1>
@@ -87,7 +87,7 @@ export default function CaseStudy({ project: p }: { project: Project }) {
             </div>
           </div>
           <div className="mt-16 sm:mt-20">
-            <MediaBox n={2} ratio={p.hero.ratio} caption={p.hero.caption} note={p.hero.note} />
+            <MediaBox n={2} {...p.hero} />
           </div>
         </section>
 

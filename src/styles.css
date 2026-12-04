@@ -765,3 +765,135 @@ a[data-open] { cursor: pointer; }
 @media (hover: hover) {
   .project-link:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); }
 }
+
+/* a box with an image in it: cover fills the box, float and the mockups sit on the tint */
+.media-box[data-mock] { display: flex; align-items: center; justify-content: center; padding: 0; }
+.media-box[data-mock] img { display: block; }
+.media-box[data-mock="cover"] > img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.media-box[data-mock="float"] { padding: 4%; }
+.media-box[data-mock="art"] { padding: 2%; }
+.media-box[data-mock="art"] > img { max-width: 100%; max-height: 100%; }
+.media-box[data-mock="float"] > img {
+  max-width: 100%; max-height: 100%; border-radius: 10px;
+  border: 1px solid var(--line); box-shadow: 0 8px 28px rgb(0 0 0 / 0.08);
+}
+.media-box[data-mock="browser"] { padding: 4.5% 4.5% 0; align-items: flex-end; }
+.mock-window {
+  display: flex; flex-direction: column; width: 100%; max-height: 100%; overflow: hidden;
+  border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--bg);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.08);
+}
+.mock-window > i {
+  flex: none; height: 26px; border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle 4px at 14px 13px, var(--line) 98%, transparent),
+    radial-gradient(circle 4px at 28px 13px, var(--line) 98%, transparent),
+    radial-gradient(circle 4px at 42px 13px, var(--line) 98%, transparent);
+}
+.mock-window > img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover; object-position: top; }
+.media-box[data-mock="phone"] { padding: 9% 0 0; align-items: flex-start; }
+/* the phone is wide enough to read and bleeds off the bottom of the box */
+.mock-phone {
+  width: 76%; flex: none; aspect-ratio: 360 / 732; overflow: hidden;
+  border: 6px solid #15151a; border-bottom: 0; border-radius: 30px 30px 0 0; background: #15151a;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.14);
+}
+.mock-phone > img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 24px 24px 0 0; }
+
+/* before / after slider (BeforeAfter.tsx): a horizontal bar; the "after" image shows above it */
+.media-box[data-mock="compare"] { display: block; position: relative; padding: 0; touch-action: pan-y; }
+.compare { position: absolute; inset: 0; cursor: ns-resize; user-select: none; -webkit-user-select: none; }
+.compare > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; pointer-events: none; }
+.compare-after { clip-path: inset(0 0 calc(100% - var(--pos)) 0); }
+.compare-handle {
+  position: absolute; left: 0; right: 0; top: var(--pos); height: 2px; margin-top: -1px;
+  background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12); outline-offset: 6px; touch-action: none; transition: opacity 0.2s;
+}
+/* the knob stays inside the box even when the bar is at an edge */
+.compare-handle::after {
+  content: "\2195"; position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; translate: -50% -50%;
+  border-radius: 50%; background: #fff; color: #15151a; font-size: 20px; box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+}
+.compare[data-edge="true"] .compare-handle { background: transparent; box-shadow: none; }
+.compare[data-edge="true"] .compare-handle::after { opacity: 0; }
+.compare-tag { position: absolute; left: 14px; padding: 5px 12px; border-radius: 99px; background: rgb(0 0 0 / 0.6); color: #fff; font-size: 13px; font-weight: 500; pointer-events: none; }
+.compare-tag[data-side="after"] { top: 14px; }
+.compare-tag[data-side="before"] { bottom: 14px; }
+
+/* looping showcase video (LoopVideo.tsx): fills the box, no controls, and no iOS play overlay */
+.media-box[data-mock="video"] { padding: 0; }
+.media-box[data-mock="video"] > video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.media-box video::-webkit-media-controls,
+.media-box video::-webkit-media-controls-start-playback-button,
+.media-box video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+
+/* a static home-grid cover (ProjectCover.tsx), after a product OG image. Solid colours on a faint pixel texture;
+   sizes use --u, so they fit so it works in the tall desktop tile and the wide phone tile */
+.cover { position: relative; overflow: hidden; border-radius: 16px; text-decoration: none; container-type: size; background: url("/work/hexa-shifts/pixels.svg") 0 0 / 120px, var(--cover-bg); }
+.cover-in { --u: min(1cqw, 0.64cqh); /* one unit: by width in the tall tile, by height in a wide one */ position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 calc(7 * var(--u)); color: var(--cover-text); }
+.cover-brand { display: flex; align-items: center; gap: calc(3 * var(--u)); font-size: calc(7 * var(--u)); font-weight: 600; letter-spacing: -0.02em; }
+.cover-brand img { width: calc(11 * var(--u)); border-radius: 22%; }
+.cover-head { margin-top: calc(9 * var(--u)); text-align: center; font-size: calc(10.5 * var(--u)); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+.cover-head mark {
+  position: relative; padding: 0 calc(1.5 * var(--u)); color: var(--cover-hi); background: color-mix(in srgb, var(--cover-box) 18%, transparent);
+  /* corner brackets of a selection box */
+  box-shadow: none; outline: none;
+  background-image:
+    linear-gradient(var(--cover-box), var(--cover-box)), linear-gradient(var(--cover-box), var(--cover-box)),
+    linear-gradient(var(--cover-box), var(--cover-box)), linear-gradient(var(--cover-box), var(--cover-box)),
+    linear-gradient(var(--cover-box), var(--cover-box)), linear-gradient(var(--cover-box), var(--cover-box)),
+    linear-gradient(var(--cover-box), var(--cover-box)), linear-gradient(var(--cover-box), var(--cover-box));
+  background-size: calc(2 * var(--u)) 1.5px, 1.5px calc(2 * var(--u)), calc(2 * var(--u)) 1.5px, 1.5px calc(2 * var(--u)), calc(2 * var(--u)) 1.5px, 1.5px calc(2 * var(--u)), calc(2 * var(--u)) 1.5px, 1.5px calc(2 * var(--u));
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat; background-color: color-mix(in srgb, var(--cover-box) 16%, transparent);
+}
+.cover-tag { position: absolute; }
+.cover-move { display: flex; align-items: flex-start; transform-origin: 0 0; animation: var(--loop) ease-in-out infinite; }
+.cover-tag svg { width: calc(4 * var(--u)); fill: #6f6b99; }
+.cover-tag i {
+  width: calc(13 * var(--u)); height: calc(4.6 * var(--u)); margin: calc(3 * var(--u)) 0 0 calc(-0.5 * var(--u)); border-radius: 99px;
+  background: #3a3566; box-shadow: inset 0 0 0 calc(1.2 * var(--u)) #2a2650; animation: var(--loop-i) ease-in-out infinite;
+}
+.cover-tag[data-k="a"] { top: 16%; left: 8%; transform: scaleX(-1); --loop: cover-a 7s; --loop-i: cover-click 7s; }
+.cover-tag[data-k="b"] { top: 24%; right: 7%; --loop: cover-b 8s; --loop-i: cover-click-b 8s; }
+.cover-tag[data-k="c"] { top: 62%; right: 9%; --loop: cover-c 6s; --loop-i: none; }
+.cover-tag[data-k="d"] { top: 76%; left: 12%; transform: scaleX(-1); --loop: cover-d 9s; --loop-i: cover-click-d 9s; }
+.cover-tag[data-k="c"] svg { fill: #e8e6fb; }
+.cover-tag[data-k="c"] i { background: #c9c6ee; box-shadow: inset 0 0 0 calc(1.2 * var(--u)) #e8e6fb; }
+.cover-head mark { animation: cover-select 6s ease-in-out infinite; }
+/* each cursor drifts, stops, presses (scale down) and drifts on; the light pill brightens on the press */
+@keyframes cover-a { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(calc(9 * var(--u)), calc(5 * var(--u))); } 36% { transform: translate(calc(9 * var(--u)), calc(5 * var(--u))) scale(0.86); } 42% { transform: translate(calc(9 * var(--u)), calc(5 * var(--u))); } 70% { transform: translate(calc(3 * var(--u)), calc(-3 * var(--u))); } }
+@keyframes cover-b { 0%, 100% { transform: translate(0, 0); } 40% { transform: translate(calc(-1 * var(--u)), calc(5 * var(--u))); } 46% { transform: translate(calc(-1 * var(--u)), calc(5 * var(--u))) scale(0.86); } 52% { transform: translate(calc(-1 * var(--u)), calc(5 * var(--u))); } 78% { transform: translate(calc(-2 * var(--u)), calc(2 * var(--u))); } }
+@keyframes cover-d { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(calc(6 * var(--u)), calc(-6 * var(--u))); } 31% { transform: translate(calc(6 * var(--u)), calc(-6 * var(--u))) scale(0.86); } 37% { transform: translate(calc(6 * var(--u)), calc(-6 * var(--u))); } 65% { transform: translate(calc(10 * var(--u)), calc(2 * var(--u))); } }
+/* the bright cursor heads for the highlighted word, clicks it, then backs away */
+@keyframes cover-c { 0%, 100% { transform: translate(0, 0); } 38% { transform: translate(calc(-5 * var(--u)), calc(-4 * var(--u))); } 44% { transform: translate(calc(-5 * var(--u)), calc(-4 * var(--u))) scale(0.84); } 50% { transform: translate(calc(-5 * var(--u)), calc(-4 * var(--u))); } 80% { transform: translate(calc(-4 * var(--u)), calc(-2 * var(--u))); } }
+@keyframes cover-select { 0%, 42%, 80%, 100% { background-color: color-mix(in srgb, var(--cover-box) 16%, transparent); color: var(--cover-hi); } 46%, 66% { background-color: color-mix(in srgb, var(--cover-box) 42%, transparent); color: #fff; } }
+@keyframes cover-click { 0%, 33%, 42%, 100% { background: #3a3566; } 36% { background: #6a63b8; } }
+@keyframes cover-click-b { 0%, 43%, 52%, 100% { background: #3a3566; } 46% { background: #6a63b8; } }
+@keyframes cover-click-d { 0%, 28%, 37%, 100% { background: #3a3566; } 31% { background: #6a63b8; } }
+@media (prefers-reduced-motion: reduce) { .cover-move, .cover-tag i, .cover-head mark { animation: none; } }
+
+/* the Kili cover: Kili's money-glyph field (MoneyGlyphs.tsx), logo and tagline, and the thinking card cropped at the bottom */
+.cover[data-kind="kili"] { background: var(--cover-bg); }
+.cover-glyphs { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; }
+.cover[data-kind="kili"] .cover-in { justify-content: flex-start; padding-top: calc(16 * var(--u)); }
+.cover[data-kind="kili"] .cover-brand img { border-radius: 0; }
+.cover-tagline { margin-top: calc(3 * var(--u)); color: var(--cover-muted); font-size: calc(4.6 * var(--u)); text-align: center; }
+.kili-card { position: absolute; left: calc(4 * var(--u)); right: calc(-14 * var(--u)); bottom: calc(-6 * var(--u)); height: calc(44 * var(--u)); text-align: left; }
+.kili-win { position: absolute; inset: 0 0 0 calc(30 * var(--u)); border: 1px solid var(--cover-line); border-radius: calc(3 * var(--u)); background: var(--cover-card); box-shadow: 0 calc(4 * var(--u)) calc(12 * var(--u)) #000a; font-size: calc(3.2 * var(--u)); }
+.kili-bar { display: flex; align-items: center; gap: calc(1.2 * var(--u)); padding: calc(2.4 * var(--u)) calc(3 * var(--u)); border-bottom: 1px solid var(--cover-line); }
+.kili-bar i { width: calc(1.8 * var(--u)); aspect-ratio: 1; border-radius: 50%; background: #ff5f57; }
+.kili-bar i:nth-child(2) { background: #febc2e; }
+.kili-bar i:nth-child(3) { background: #28c840; }
+.kili-bar span { flex: 1; margin-right: calc(6 * var(--u)); text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+.kili-think { display: inline-block; margin: calc(4 * var(--u)) calc(4 * var(--u)) 0; padding-bottom: calc(0.8 * var(--u)); border-bottom: 1.5px solid var(--cover-orange); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.kili-think span { color: var(--cover-orange); }
+.kili-think em { color: var(--cover-muted); font-style: normal; }
+.kili-ad { display: flex; align-items: center; gap: calc(1.4 * var(--u)); margin: calc(4 * var(--u)) calc(4 * var(--u)) 0; color: var(--cover-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+.kili-ad img { width: calc(3.2 * var(--u)); }
+.kili-ad b { color: var(--cover-green); }
+.kili-ad small { margin-left: calc(6 * var(--u)); font-size: inherit; opacity: 0.7; }
+.kili-earned { position: absolute; z-index: 1; top: calc(3 * var(--u)); left: 0; padding: calc(2 * var(--u)) calc(3 * var(--u)); border: 1px solid var(--cover-line); border-radius: calc(2.4 * var(--u)); background: var(--cover-card); }
+.kili-earned::after { content: ""; position: absolute; top: 100%; left: calc(8 * var(--u)); width: calc(14 * var(--u)); height: calc(10 * var(--u)); border: 1.5px dashed var(--cover-green); border-width: 0 0 1.5px 1.5px; }
+.kili-earned small { display: block; color: var(--cover-muted); font-size: calc(2.6 * var(--u)); }
+.kili-earned b { color: var(--cover-green); font-size: calc(5.2 * var(--u)); font-weight: 500; }

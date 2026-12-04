@@ -1,11 +1,35 @@
-// An empty image box: the big number is how the owner refers to it ("put image 3 in box 5"); the note under it
-// says what to put there.
-export default function MediaBox({ n, ratio, caption, note, className = '' }: { n: number; ratio: string; caption?: string; note?: string; className?: string }) {
+import type { Box } from '../../work/projects'
+import BeforeAfter from './BeforeAfter'
+import LoopVideo from './LoopVideo'
+
+type Props = Pick<Box, 'ratio' | 'caption' | 'note' | 'src' | 'after' | 'poster' | 'mock' | 'alt'> & { n: number; className?: string }
+
+// A box in the case study: an empty numbered placeholder ("put image 3 in box 5", the note says what to put there),
+// or, once `src` is set, the image in its mockup.
+export default function MediaBox({ n, ratio, caption, note, src, after, poster, mock = 'browser', alt = '', className = '' }: Props) {
+  const img = <img src={src} alt={alt} loading="lazy" decoding="async" />
   return (
     <figure className={`min-w-0 ${className}`}>
-      <div className="media-box" style={{ aspectRatio: ratio }}>
-        <span>{n}</span>
-        {note && <small>{note}</small>}
+      <div className="media-box" style={{ aspectRatio: ratio }} data-mock={src ? mock : undefined}>
+        {!src ? (
+          <>
+            <span>{n}</span>
+            {note && <small>{note}</small>}
+          </>
+        ) : mock === 'video' ? (
+          <LoopVideo src={src} poster={poster} label={alt} />
+        ) : mock === 'compare' && after ? (
+          <BeforeAfter before={src} after={after} alt={alt} />
+        ) : mock === 'browser' ? (
+          <div className="mock-window">
+            <i aria-hidden="true" />
+            {img}
+          </div>
+        ) : mock === 'phone' ? (
+          <div className="mock-phone">{img}</div>
+        ) : (
+          img
+        )}
       </div>
       {caption && <figcaption className="mt-4 text-center text-[15px] text-[var(--fg-3)]">{caption}</figcaption>}
     </figure>
