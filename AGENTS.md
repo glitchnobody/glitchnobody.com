@@ -44,7 +44,7 @@ After adding a dependency, restart the dev server (Vite re-optimises deps).
   pairs in `scene.ts`, written to `material.data` by `bind()`.
 - Respect `prefers-reduced-motion`: no intro animation, no scroll story, instant theme switch.
 - The intro plays once per page load. Once the heading comes in (or on a back/forward load, set by the
-  inline script in `__root.tsx`) `<html>` gets `data-intro="skip"`: later home visits hide the loader,
+  inline script in `__root.tsx`, or once a case study is shown, set by `CaseStudy.tsx`) `<html>` gets `data-intro="skip"`: later home visits hide the loader,
   keep the header open, keep the restored scroll, and the scene starts as the wireframe and wipes in over
   `RETURN_WIPE` (`HeroScene.tsx`) while `index.tsx` eases the camera to the scroll pose over the same time.
   Site links must be router `<Link>`s, or the page reloads and the intro replays.

@@ -18,6 +18,7 @@ export default function BeforeAfter({ before, after, alt }: { before: string; af
     const p = pos.current
     box.current!.style.setProperty('--pos', `${p}%`)
     box.current!.dataset.edge = String(p < 0.5 || p > 99.5) // the bar is hidden while it sits on an edge
+    box.current!.dataset.at = p < 0.5 ? 'start' : p > 99.5 ? 'end' : '' // a tag hides when its image is fully covered
     handle.current!.setAttribute('aria-valuenow', String(Math.round(p)))
   }
 
@@ -69,6 +70,7 @@ export default function BeforeAfter({ before, after, alt }: { before: string; af
       ref={box}
       className="compare"
       data-edge="true"
+      data-at="start"
       style={{ '--pos': '0%' } as React.CSSProperties}
       onPointerDown={(e) => {
         if (e.pointerType === 'touch' && e.target !== handle.current) return

@@ -7,9 +7,10 @@ export type Box = {
   caption?: string
   note?: string // suggestion shown under the box number until the image is added
   src?: string // image in /public; replaces the number and note (with mock 'compare', the before image)
+  dark?: string // the same image for the dark theme; src is then the light one
   after?: string // the after image of a 'compare' slider
   poster?: string // still frame shown before a 'video' loads
-  mock?: 'browser' | 'phone' | 'float' | 'cover' | 'art' | 'compare' | 'video' // how the image is shown; cover fills the box
+  mock?: 'browser' | 'browser-l' | 'browser-r' | 'phone' | 'float' | 'cover' | 'art' | 'compare' | 'video' // how the image is shown; cover fills the box; browser-l/-r: an enlarged window pinned top-left/top-right, cropped by the box
   alt?: string
 }
 
@@ -77,8 +78,8 @@ export const PROJECTS: Project[] = [
         media: [
           [{ ratio: '16/9', caption: 'The product before the redesign', note: 'Before: a busy screen of the old product that shows the clutter', src: '/work/hexa-shifts/old-schedule.webp', mock: 'browser', alt: 'The old schedule screen with a dark sidebar and dense filters' }],
           [
-            { ratio: '4/3', note: 'Insight 1: manual tasks piling up (a long task or approvals table)', src: '/work/hexa-shifts/old-table.webp', mock: 'cover', alt: 'The old attendance list, edited row by row' },
-            { ratio: '4/3', note: 'Insight 2: an important alert buried among routine items', src: '/work/hexa-shifts/old-dashboard.webp', mock: 'cover', alt: 'The old dashboard with eight equal cards, one marked requires attention' },
+            { ratio: '4/3', note: 'Insight 1: manual tasks piling up (a long task or approvals table)', src: '/work/hexa-shifts/old-table.webp', mock: 'browser-l', alt: 'The old attendance list, edited row by row' },
+            { ratio: '4/3', note: 'Insight 2: an important alert buried among routine items', src: '/work/hexa-shifts/old-dashboard.webp', mock: 'browser-l', alt: 'The old dashboard with eight equal cards, one marked requires attention' },
           ],
         ],
       },
@@ -90,7 +91,7 @@ export const PROJECTS: Project[] = [
           'I joined after the product was already built and redid the whole UI and UX. I worked from low fidelity up: first the information architecture, then a rebuilt UI library, and only then the final UI.',
           'The idea was to hand everyday work to AI and bring people only the alerts and high-value actions, in an inbox that is easy to reach.',
         ],
-        media: [[{ ratio: '16/9', note: 'Workflow diagram of the product', src: '/work/hexa-shifts/ia-flow.svg', mock: 'cover', alt: 'A workflow diagram: shifts, staff and live signals moving from fixture import through scheduling, check-in and a staffing check to approval and payroll' }]],
+        media: [[{ ratio: '1690/793', note: 'Workflow diagram of the product', src: '/work/hexa-shifts/ia-flow.svg', dark: '/work/hexa-shifts/ia-flow-dark.svg', mock: 'cover', alt: 'A workflow diagram: shifts, staff and live signals moving from fixture import through scheduling, check-in and a staffing check to approval and payroll' }]],
       },
       {
         id: 'ia',
@@ -109,7 +110,7 @@ export const PROJECTS: Project[] = [
         media: [
           [{ ratio: '16/10', note: 'Component overview: buttons, inputs, tables, tags', src: '/work/hexa-shifts/fixtures.webp', mock: 'float', alt: 'The fixtures list: KPI tiles, search, filters, a table and status tags' }],
           [
-            { ratio: '4/3', note: 'One key component up close, with its states (table row or status tag)', src: '/work/hexa-shifts/table.webp', mock: 'cover', alt: 'The attendance table with late, early and awaiting status tags' },
+            { ratio: '4/3', note: 'One key component up close, with its states (table row or status tag)', src: '/work/hexa-shifts/table.webp', mock: 'browser-l', alt: 'The attendance table with late, early and awaiting status tags' },
             { ratio: '4/3', note: 'The foundations: colour, type and spacing', src: '/work/hexa-shifts/foundations.svg', mock: 'art', alt: 'The design foundations: colour, type, radius and elevation' },
           ],
         ],
@@ -122,7 +123,7 @@ export const PROJECTS: Project[] = [
         media: [
           [{ ratio: '16/10', note: 'The inbox screen', src: '/work/hexa-shifts/inbox.webp', mock: 'browser', alt: 'The inbox with a shift offer open beside the notification list' }],
           [
-            { ratio: '3/2', w: 2, note: 'A view of what the AI handled for the user', src: '/work/hexa-shifts/live-ops.webp', mock: 'cover', alt: 'Live Operations: zone presence tiles and live alerts' },
+            { ratio: '3/2', w: 2, note: 'A view of what the AI handled for the user', src: '/work/hexa-shifts/live-ops.webp', mock: 'browser-l', alt: 'Live Operations: zone presence tiles and live alerts' },
             { ratio: '3/4', note: 'An alert detail, or a phone view', src: '/work/hexa-shifts/phone-inbox.webp', mock: 'phone', alt: 'The inbox on a phone' },
           ],
         ],
@@ -132,12 +133,7 @@ export const PROJECTS: Project[] = [
         label: 'Results',
         heading: 'Faster to act, lighter to navigate',
         body: ['After the changes shipped, time to action on the most important tasks improved by 30%, and the navigation shrank by half, with every feature and its usability kept.'],
-        media: [
-          [
-            { ratio: '4/3', note: 'Stat card: 30% faster time to action', src: '/work/hexa-shifts/stat-time.svg', mock: 'art', alt: '30% faster time to action on the most important tasks' },
-            { ratio: '4/3', note: 'Stat card: 50% fewer navigation items', src: '/work/hexa-shifts/stat-nav.svg', mock: 'art', alt: '50% fewer navigation items' },
-          ],
-        ],
+        media: [],
       },
       {
         id: 'reflection',
@@ -193,8 +189,8 @@ export const PROJECTS: Project[] = [
         ],
         media: [
           [
-            { ratio: '4/3', caption: 'For developers', note: 'Developer side: the landing page', src: '/work/kili/land-home.webp', mock: 'cover', alt: 'The Kili landing page: Earn back your inference costs' },
-            { ratio: '4/3', caption: 'For advertisers', note: 'Advertiser side: the advertiser page', src: '/work/kili/land-adv.webp', mock: 'cover', alt: 'The Kili advertiser page: Brands suggested inside AI answers' },
+            { ratio: '4/3', caption: 'For advertisers', note: 'Advertiser overview', src: '/work/kili/adv-overview.webp', mock: 'browser-l', alt: 'The advertiser overview in dark mode' },
+            { ratio: '4/3', caption: 'For developers', note: 'Developer earnings', src: '/work/kili/dev-earnings.webp', mock: 'browser-l', alt: 'The developer earnings page in dark mode' },
           ],
         ],
       },
@@ -206,7 +202,10 @@ export const PROJECTS: Project[] = [
           'I mapped the MVP down to the widget level for both the Advertiser and the Developer flows, kept it small (a three-step campaign wizard, one overview per side), and noted why each screen exists.',
           'From that map I listed every component the screens needed and built the library, before designing the final screens.',
         ],
-        media: [[{ ratio: '16/9', note: 'The information architecture', src: '/work/kili/ia.webp', mock: 'cover', alt: 'The information architecture page, down to the widget level' }]],
+        media: [
+          [{ ratio: '1381/548', caption: 'Developer', note: 'Developer IA', src: '/work/kili/ia-developer.webp', dark: '/work/kili/ia-developer-dark.webp', mock: 'cover', alt: 'The developer information architecture: Home, Surfaces, Monetization and Account, down to the widget level' }],
+          [{ ratio: '1554/1186', caption: 'Advertiser', note: 'Advertiser IA', src: '/work/kili/ia-advertiser.webp', dark: '/work/kili/ia-advertiser-dark.webp', mock: 'cover', alt: 'The advertiser information architecture: Home, Campaigns, Tracking, Billing and Account, down to the widget level' }],
+        ],
       },
       {
         id: 'library',
@@ -217,12 +216,7 @@ export const PROJECTS: Project[] = [
           'Every component is documented with its states and where it is used, and tracked as built or not started.',
         ],
         media: [
-          [{ ratio: '16/10', note: 'Library overview', src: '/work/kili/components.webp', mock: 'cover', alt: 'The components page: every atom documented with where it is used' }],
-          [
-            { ratio: '3/2', note: 'Buttons', src: '/work/kili/c-button.webp', mock: 'cover', alt: 'Buttons: all variants and sizes with their states' },
-            { ratio: '3/2', note: 'Badges', src: '/work/kili/c-badge.webp', mock: 'cover', alt: 'Badges: tones and campaign statuses' },
-          ],
-          [{ ratio: '1600/705', note: 'Trend chart', src: '/work/kili/c-trend.webp', mock: 'cover', alt: 'The trend chart molecule with its range filter' }],
+          [{ ratio: '1600/1496', note: 'Component moodboard', src: '/work/kili/components-board.webp', mock: 'cover', alt: 'A moodboard of Kili components: API status heartbeats, KPI tiles, charts, an open dropdown and calendar, buttons, badges, alert rows and cards' }],
         ],
       },
       {
@@ -231,11 +225,7 @@ export const PROJECTS: Project[] = [
         heading: 'A glossy, clear look for a data-heavy product',
         body: ['The style runs on shared colour variables in light and dark mode (shown here in dark), Satoshi for headings and Work Sans for body text, and a glossy shimmer ring on the main buttons so actions stand out against dense data.'],
         media: [
-          [{ ratio: '16/9', note: 'Colour palette', src: '/work/kili/palette.svg', mock: 'art', alt: 'The dark-mode colour palette' }],
-          [
-            { ratio: '4/3', caption: 'Advertiser', note: 'Advertiser overview', src: '/work/kili/adv-overview.webp', mock: 'cover', alt: 'The advertiser overview in dark mode' },
-            { ratio: '4/3', caption: 'Developer', note: 'Developer overview', src: '/work/kili/dev-overview.webp', mock: 'cover', alt: 'The developer overview in dark mode' },
-          ],
+          [{ ratio: '1130/469', note: 'Colour palette', src: '/work/kili/palette.svg', mock: 'art', alt: 'The dark-mode colour palette' }],
         ],
       },
       {
@@ -244,9 +234,9 @@ export const PROJECTS: Project[] = [
         heading: 'Built from the library',
         body: ['The final screens are assembled from the library: an overview that answers "is my money working" at a glance, a campaign wizard, and the developer earnings and payout settings.'],
         media: [
-          [{ ratio: '16/10', note: 'Campaigns', src: '/work/kili/adv-campaigns.webp', mock: 'browser', alt: 'The campaigns table with live spend and performance' }],
+          [{ ratio: '16/10', note: 'Campaigns', src: '/work/kili/adv-campaigns.webp', mock: 'browser', alt: 'The campaigns page in card view: each campaign with its status, spend and performance' }],
           [
-            { ratio: '3/2', w: 2, note: 'Create Campaign wizard', src: '/work/kili/adv-new.webp', mock: 'cover', alt: 'Step one of the Create Campaign wizard' },
+            { ratio: '3/2', w: 2, note: 'Create Campaign wizard', src: '/work/kili/adv-new.webp', mock: 'browser-l', alt: 'Step one of the Create Campaign wizard' },
             { ratio: '3/4', note: 'Developer earnings', src: '/work/kili/phone-earnings.webp', mock: 'phone', alt: 'Developer earnings and payout on a phone' },
           ],
         ],
@@ -256,7 +246,7 @@ export const PROJECTS: Project[] = [
         label: 'Learnings',
         heading: 'Learning how agent harnesses work',
         body: ['Kili lives inside AI agents, so I learned how agent harnesses work and made extensions for them. That is how an ad can appear while an agent is thinking without touching the answer.'],
-        media: [[{ ratio: '1146/526', caption: 'Concept: shipping the ad placement from inside Claude Code', note: 'Kili inside a harness', src: '/work/kili/concept.webp', mock: 'cover', alt: 'Concept shot: VS Code with Claude Code wiring Kili into an app, and a Kili ad while it works' }]],
+        media: [[{ ratio: '1146/598', caption: 'Concept: shipping the ad placement from inside Claude Code', note: 'Kili inside a harness', src: '/work/kili/concept.webp', mock: 'cover', alt: 'Concept shot: VS Code with Claude Code wiring Kili into an app, and a Kili ad while it works' }]],
       },
     ],
   },

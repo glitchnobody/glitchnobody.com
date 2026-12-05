@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Icon } from '@iconify/react'
 import { Link } from '@tanstack/react-router'
 import type { Box, Project } from '../../work/projects'
-import { arrowUpRight } from '../icons'
+import { arrowUpRight, back } from '../icons'
 import MediaBox from './MediaBox'
 
 const Row = ({ row, nums }: { row: Box[]; nums: number[] }) => (
@@ -16,6 +16,12 @@ const Row = ({ row, nums }: { row: Box[]; nums: number[] }) => (
 export default function CaseStudy({ project: p }: { project: Project }) {
   const [active, setActive] = useState('intro')
   const index = [{ id: 'intro', name: 'Intro' }, ...p.sections.map((s) => ({ id: s.id, name: s.label ?? s.heading }))]
+
+  // A page load that starts on a case study skips the home intro: Home links land on #projects, and the intro
+  // (which runs from the top with scroll locked) would never finish there and leave the page locked.
+  useEffect(() => {
+    document.documentElement.dataset.intro = 'skip'
+  }, [])
 
   // the section whose top has passed the upper part of the screen is the current one
   useEffect(() => {
@@ -35,7 +41,7 @@ export default function CaseStudy({ project: p }: { project: Project }) {
       {/* from 1280px a fixed left column; below that the back link sits at the top of the page */}
       <aside className="case-index">
         <Link to="/" hash="projects" className="case-back">
-          <span aria-hidden="true">↩</span> Home
+          <Icon icon={back} className="size-4" aria-hidden="true" /> Home
         </Link>
         <ul>
           {index.map((s) => (
@@ -50,7 +56,7 @@ export default function CaseStudy({ project: p }: { project: Project }) {
 
       <article className="mx-auto w-[min(100%-2*var(--gutter),930px)]">
         <Link to="/" hash="projects" className="case-back case-back-inline mb-8">
-          <span aria-hidden="true">↩</span> Home
+          <Icon icon={back} className="size-4" aria-hidden="true" /> Home
         </Link>
 
         <section id="intro" className="scroll-mt-32">

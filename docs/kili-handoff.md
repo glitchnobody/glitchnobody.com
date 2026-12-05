@@ -19,12 +19,12 @@ State as of 2026-12-04. Everything below is committed on `main`.
 |---|---|---|
 | 1 | Intro, logo | `logo.svg` (trykili.ai favicon) |
 | 2 | Intro, hero | `showcase.mp4` + `showcase-poster.webp` (`mock: 'video'`, autoplay, muted, loop, no controls) |
-| 3, 4 | Problem | `land-home.webp`, `land-adv.webp` |
-| 5 | Approach | `ia.webp` |
-| 6–9 | Component library | `components.webp`, `c-button.webp`, `c-badge.webp`, `c-trend.webp` |
-| 10–12 | UI style | `palette.svg` (dark tokens, hex only), `adv-overview.webp`, `dev-overview.webp` |
-| 13–15 | Screens | `adv-campaigns.webp`, `adv-new.webp`, `phone-earnings.webp` |
-| 16 | Learnings | `concept.webp` (the user's VS Code + Claude Code concept image) |
+| 3, 4 | Problem | `adv-overview.webp`, `dev-earnings.webp` (app shots) |
+| 5, 6 | Approach | `ia-developer.webp`, `ia-advertiser.webp` + `-dark` variants (box `dark` field; drawn by `docs/kili-showcase/ia.mjs`) |
+| 7 | Component library | `components-board.webp` (moodboard of real components, see Re-shooting) |
+| 8 | UI style | `palette.svg` (dark tokens, hex only; viewBox cropped to the swatches) |
+| 9–11 | Screens | `adv-campaigns.webp` (Cards tab), `adv-new.webp` (full screen, `browser-l` frame), `phone-earnings.webp` |
+| 12 | Learnings | `concept.webp` (the user's VS Code + Claude Code concept image; top padding extended to match the sides by tiling its glyph pattern) |
 
 ## Rules that came from feedback
 
@@ -42,6 +42,15 @@ State as of 2026-12-04. Everything below is committed on `main`.
   settings; `/design`, `/design/ia`, `/design/components/<name>`, `/design/changelog`)
 
 ## Re-shooting
+
+- Component moodboard: `docs/kili-showcase/collage/`. From a folder with `playwright-core`: `node grab.mjs <component
+  pages...>` (every example on a /design/components page, into `parts/`), `node extras.mjs` (open select, trend and
+  breakdown cards), `node date.mjs` (open calendar), `node btns.mjs` (buttons over the page bg; a transparent capture
+  loses their gloss), then `node collage.mjs out.png` and `cwebp -q 88 -exact -resize 2400 0`. Tiles are dark on a
+  transparent canvas, so the case-study box colour shows between them.
+
+- IA cards: `docs/kili-showcase/ia.mjs` (content from the demo's `/design/ia`, typed into the script; Iconify hugeicons,
+  Kili dark tokens). Needs `playwright-core` and Chrome: `node ia.mjs <outDir>`, then `cwebp -q 90` into `public/work/kili/`.
 
 - Stills: `docs/kili-showcase/stills.mjs` (1440x900 at 2x, dark, FAB hidden). Needs `playwright-core` and Chrome:
   `node stills.mjs <outDir> [name ...]`, then crop to webp into `public/work/kili/`.

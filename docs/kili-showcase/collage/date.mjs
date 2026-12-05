@@ -1,0 +1,14 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--hide-scrollbars'] });
+const c = await b.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2 });
+await c.addInitScript(`try{localStorage.setItem('theme','dark')}catch(e){};document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='[class*="SettingsPanel-module"]{display:none!important}';document.head.appendChild(s)})`);
+const p = await c.newPage();
+await p.goto('https://kili-app-demo-test-not-public.vercel.app/design/components/date-picker', { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
+await p.evaluate(() => document.querySelectorAll('*').forEach((e) => e.dataset.old = 1));
+const trig = p.locator('[class*="__section"] [class*="trigger"]').first(); const tb = await trig.boundingBox();
+await trig.click(); await p.waitForTimeout(800);
+const pb = await p.evaluate(() => { const n = [...document.querySelectorAll('*:not([data-old])')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 150 && r.height > 150 && r.width < 700).sort((a, b) => b.width * b.height - a.width * a.height)[0]; return n && { x: n.x, y: n.y, width: n.width, height: n.height }; });
+console.log(tb, pb);
+const x = Math.min(tb.x, pb.x) - 4, y = Math.min(tb.y, pb.y) - 4;
+await p.screenshot({ path: 'parts/x-date-open.png', clip: { x, y, width: Math.max(tb.x + tb.width, pb.x + pb.width) + 4 - x, height: Math.max(tb.y + tb.height, pb.y + pb.height) + 4 - y } });
+await b.close();

@@ -443,6 +443,8 @@ body {
 }
 
 .theme-moon,
+:root[data-theme="dark"] .only-light,
+:root:not([data-theme="dark"]) .only-dark,
 :root[data-theme="dark"] .theme-sun {
   display: none;
 }
@@ -777,18 +779,23 @@ a[data-open] { cursor: pointer; }
   max-width: 100%; max-height: 100%; border-radius: 10px;
   border: 1px solid var(--line); box-shadow: 0 8px 28px rgb(0 0 0 / 0.08);
 }
-.media-box[data-mock="browser"] { padding: 4.5% 4.5% 0; align-items: flex-end; }
+.media-box[data-mock^="browser"] { padding: 4.5% 4.5% 0; align-items: flex-end; container-type: inline-size; }
+/* enlarged window: padding only on the top and the pinned side, the rest runs off the box */
+.media-box[data-mock="browser-l"], .media-box[data-mock="browser-r"] { padding: 8% 0 0 8%; align-items: flex-start; justify-content: flex-start; }
+.media-box[data-mock="browser-r"] { padding: 8% 8% 0 0; justify-content: flex-end; }
+.media-box[data-mock="browser-l"] > .mock-window, .media-box[data-mock="browser-r"] > .mock-window { flex: none; width: 150%; max-height: none; }
 .mock-window {
+  --bar: clamp(14px, 3.2cqw, 26px); /* top bar scales down in half-width boxes, full-width stays 26px */
   display: flex; flex-direction: column; width: 100%; max-height: 100%; overflow: hidden;
-  border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--bg);
+  border: 1px solid var(--line); border-bottom: 0; border-radius: calc(var(--bar) * 0.38) calc(var(--bar) * 0.38) 0 0; background: var(--bg);
   box-shadow: 0 8px 28px rgb(0 0 0 / 0.08);
 }
 .mock-window > i {
-  flex: none; height: 26px; border-bottom: 1px solid var(--line);
+  flex: none; height: var(--bar); border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(circle 4px at 14px 13px, var(--line) 98%, transparent),
-    radial-gradient(circle 4px at 28px 13px, var(--line) 98%, transparent),
-    radial-gradient(circle 4px at 42px 13px, var(--line) 98%, transparent);
+    radial-gradient(circle calc(var(--bar) * 0.154) at calc(var(--bar) * 0.54) 50%, var(--line) 98%, transparent),
+    radial-gradient(circle calc(var(--bar) * 0.154) at calc(var(--bar) * 1.08) 50%, var(--line) 98%, transparent),
+    radial-gradient(circle calc(var(--bar) * 0.154) at calc(var(--bar) * 1.62) 50%, var(--line) 98%, transparent);
 }
 .mock-window > img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover; object-position: top; }
 .media-box[data-mock="phone"] { padding: 9% 0 0; align-items: flex-start; }
@@ -798,6 +805,7 @@ a[data-open] { cursor: pointer; }
   border: 6px solid #15151a; border-bottom: 0; border-radius: 30px 30px 0 0; background: #15151a;
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.14);
 }
+.mock-phone:has(> img[src^="/work/kili/"]) { border-color: #fff; } /* Kili's phone frame is white */
 .mock-phone > img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 24px 24px 0 0; }
 
 /* before / after slider (BeforeAfter.tsx): a horizontal bar; the "after" image shows above it */
@@ -816,7 +824,9 @@ a[data-open] { cursor: pointer; }
 }
 .compare[data-edge="true"] .compare-handle { background: transparent; box-shadow: none; }
 .compare[data-edge="true"] .compare-handle::after { opacity: 0; }
-.compare-tag { position: absolute; left: 14px; padding: 5px 12px; border-radius: 99px; background: rgb(0 0 0 / 0.6); color: #fff; font-size: 13px; font-weight: 500; pointer-events: none; }
+.compare-tag { position: absolute; left: 14px; padding: 5px 12px; border-radius: 99px; background: rgb(0 0 0 / 0.6); color: #fff; font-size: 13px; font-weight: 500; pointer-events: none; transition: opacity 0.2s; }
+.compare[data-at="start"] .compare-tag[data-side="after"],
+.compare[data-at="end"] .compare-tag[data-side="before"] { opacity: 0; }
 .compare-tag[data-side="after"] { top: 14px; }
 .compare-tag[data-side="before"] { bottom: 14px; }
 
