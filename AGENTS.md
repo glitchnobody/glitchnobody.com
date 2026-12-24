@@ -15,7 +15,14 @@ After adding a dependency, restart the dev server (Vite re-optimises deps).
 ## Layout
 
 - `src/routes/__root.tsx` — document shell: SEO/OG meta, favicons, theme init script, 404 page
-- `src/routes/index.tsx` — the page: notch header, scroll story, card, "Featured Work"
+- `src/routes/index.tsx` — the page: notch header, scroll story, card, profile card beside the project rows
+- `src/components/work/ProjectRow.tsx` — one project on the home page: heading, "Read more", and an endless 3D row of its cover and the
+  cards in `HomeCards.tsx` (theme-aware SVGs made only for the home page, with case-study screenshots between them);
+  order comes from `src/work/projects.ts`
+- `src/components/work/Bend.tsx` — cuts each home card into slices so `ProjectRow.tsx` can curve it; a card's face is
+  rendered once per slice, so keep faces light and free of links or state
+- `src/components/work/Archive.tsx` + `src/work/archive.ts` — older work linking to Behance, with covers in `public/archive/`;
+  `src/components/Footer.tsx` — contact call to action and socials (home page only)
 - `src/components/hero/scene.ts` — the PixiJS 3D scene: terrain, grass, trees, desk and
   monitors, cables, in-scene heading, scroll camera, cat and TV screens. Custom looks are
   GLSL shader bits on `FlatMaterial` (no WGSL halves, so the app is pinned to WebGL)

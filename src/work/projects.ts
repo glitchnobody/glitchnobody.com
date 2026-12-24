@@ -26,12 +26,12 @@ export type Project = {
   slug: string
   title: string
   year: string
+  did: string // what I did, shown on the home page
   summary: string[] // intro paragraphs
   team: string[] // lines under "Team"
   links: { label: string; href: string }[]
   logo?: string // square logo in /public, shown in the intro tile
-  // home-grid cover (ProjectCover): Hexa's headline as [before, highlighted word, after], or Kili's tagline; and colours
-  cover?: { kind?: 'kili'; headline?: [string, string, string]; tagline?: string; colors: Record<string, string> }
+  cover?: { bg: string; fg: string } // home-page cover colours; the drawing is in ProjectCover
   hero: Box
   sections: Section[]
 }
@@ -41,6 +41,7 @@ const placeholder = (slug: string, title: string): Project => ({
   slug,
   title,
   year: '2025',
+  did: 'Placeholder: what I did.',
   summary: ['Placeholder: what this project is and who it is for.'],
   team: ['Placeholder: role and team'],
   links: [],
@@ -54,7 +55,73 @@ const placeholder = (slug: string, title: string): Project => ({
 
 export const PROJECTS: Project[] = [
   {
+    ...placeholder('labs', 'Glitchnobody/Labs'),
+    did: 'My UI experiments: 60 blocks, 20 sounds and 5 tools, designed and built solo.',
+    logo: '/work/labs/logo.svg',
+    cover: { bg: '#fcfbfa', fg: '#0d0d0d' },
+    summary: [
+      'Glitchnobody/Labs is my collection of UI experiments, from interaction details and UI sounds to the small tools I use in my design process.',
+    ],
+    year: '2026',
+    team: ['Solo project'],
+    links: [{ label: 'labs.glitchnobody.com', href: 'https://labs.glitchnobody.com' }],
+    hero: { ratio: '16/9', src: '/work/labs/showcase.mp4', poster: '/work/labs/showcase-poster.webp', mock: 'video', alt: 'Labs blocks in use: toasts, a storage donut, a liquid toggle, an image compare, a view switcher, a card stack, a jelly slider and a bar chart' },
+    sections: [
+      {
+        id: 'labs',
+        label: 'The collection',
+        heading: 'Where ideas get tested before they ship',
+        body: [
+          'Labs is where I try new ideas before they go into a real project. It holds 60 interactive blocks, 20 UI sounds and 5 small tools that help me work.',
+          'When an idea holds up, it moves into a project. When it does not, it stays here as a reference.',
+        ],
+        media: [[{ ratio: '3846/2404', src: '/work/labs/board.webp', mock: 'cover', alt: 'Twelve blocks from the collection, including an activity heatmap, a radar, a meeting picker and a warp carousel' }]],
+      },
+      {
+        id: 'blocks',
+        label: 'Blocks',
+        heading: 'Every block is live, adjustable and ready to copy',
+        body: [
+          'Each block opens on a live stage with its controls beside it. The controls are the component’s own props, so what you tune on the page is what you get in the code.',
+          'The source, the sounds it uses and a note on how it works are one tab away. You can copy a prompt or download the files.',
+        ],
+        media: [
+          [{ ratio: '16/10', src: '/work/labs/block.webp', dark: '/work/labs/block-dark.webp', mock: 'browser', alt: 'The storage donut block on its stage, with its controls on the right' }],
+          [{ ratio: '16/10', src: '/work/labs/code.webp', dark: '/work/labs/code-dark.webp', mock: 'browser', alt: 'The code tab for the same block: install, usage, code, sounds and how it works' }],
+        ],
+      },
+      {
+        id: 'system',
+        label: 'Design system',
+        heading: 'Sixty experiments, one set of rules',
+        body: [
+          'Every block started as a short written spec: how it looks, how it behaves, what it does for keyboard, touch and reduced motion, and how it sounds.',
+          'They share one set of colours, corners, type and shadows, so each one works in light and dark. Only the motion is tuned block by block.',
+        ],
+        media: [],
+      },
+      {
+        id: 'sounds',
+        label: 'Sounds',
+        heading: 'Small sounds, kept quiet',
+        body: ['Every block makes a sound when you use it. All 60 share a library of 20, kept soft and levelled to the same quiet volume. Each sound has its own page with the waveform, the blocks that use it and the file.'],
+        media: [[{ ratio: '16/10', src: '/work/labs/sound.webp', dark: '/work/labs/sound-dark.webp', mock: 'browser', alt: 'The page for the join sound: its waveform, a player and the blocks that use it' }]],
+      },
+      {
+        id: 'tools',
+        label: 'Tools',
+        heading: 'The tools I kept needing',
+        body: ['Five tools came out of my own design work: colour palettes with contrast checks, gradients, type scales, QR codes and image dithering.'],
+        media: [
+          [{ ratio: '4/3', src: '/work/labs/palette.webp', dark: '/work/labs/palette-dark.webp', mock: 'browser-l', alt: 'The colour palette tool with a blue scale' }, { ratio: '4/3', src: '/work/labs/gradient.webp', dark: '/work/labs/gradient-dark.webp', mock: 'browser-l', alt: 'The gradient tool' }],
+          [{ ratio: '4/3', src: '/work/labs/type.webp', dark: '/work/labs/type-dark.webp', mock: 'browser-l', alt: 'The type scale tool' }, { ratio: '4/3', src: '/work/labs/dither.webp', dark: '/work/labs/dither-dark.webp', mock: 'browser-l', alt: 'The dither tool on a painting of a fox in a meadow' }],
+        ],
+      },
+    ],
+  },
+  {
     ...placeholder('hexa-shifts', 'Hexa Shifts'),
+    did: 'Led product and redesigned the full UX and UI of an AI-native workforce CRM.',
     summary: [
       'Hexa Shifts is an AI-native CRM for workforce management, built for large-scale events and assembly lines.',
       'I redesigned its entire UX and UI, so everyday compliance and workforce tasks run on AI and people only see the alerts and high-value actions that need them.',
@@ -63,11 +130,7 @@ export const PROJECTS: Project[] = [
     team: ['Product lead (me)', 'A product of Sciaxo Labs'],
     links: [{ label: 'Book a call', href: 'https://sciaxolabs.com' }],
     logo: '/work/hexa-shifts/logo.svg',
-    cover: {
-      headline: ['Workforce management for', 'stadiums', 'and events'],
-      // solid darks from the Hexa brand ramp
-      colors: { bg: '#07061a', card: '#110f2b', field: '#1a1740', line: '#ffffff14', text: '#f3f2fe', muted: '#8f8bbd', hi: '#afbcff', box: '#7283f6' },
-    },
+    cover: { bg: '#4f46e5', fg: '#fff' },
     hero: { ratio: '16/9', note: 'Demo video of the CRM', src: '/work/hexa-shifts/showcase.mp4', poster: '/work/hexa-shifts/showcase-poster.webp', mock: 'video', alt: 'A walkthrough of the Hexa Shifts dashboard' },
     sections: [
       {
@@ -145,29 +208,8 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    ...placeholder('labs', 'Glitchnobody/Labs'),
-    summary: [
-      'Glitchnobody/Labs is my collection of UI experiments, from interaction details and UI sounds to the small tools I use in my design process.',
-    ],
-    year: '2026',
-    team: ['Solo project'],
-    links: [{ label: 'labs.glitchnobody.com', href: 'https://labs.glitchnobody.com' }],
-    hero: { ratio: '16/10', note: 'The Labs library: a wide shot of the collection' },
-    sections: [
-      {
-        id: 'labs',
-        label: 'The collection',
-        heading: 'Where ideas get tested before they ship',
-        body: [
-          'Labs is where I try new ideas before they go into a real project. There is no roadmap, it is a dump of experiments: interactions, UI sounds and the tools that help me work.',
-          'When an idea holds up, it moves into a project. When it does not, it stays here as a reference.',
-        ],
-        media: [[{ ratio: '16/10', note: 'A few more components from the collection' }]],
-      },
-    ],
-  },
-  {
     ...placeholder('kili', 'Kili'),
+    did: 'Led product and designed the UI and component library of an ad marketplace for AI agents.',
     summary: [
       'Kili turns an AI agent’s idle time into an ad marketplace. Developers earn 50% of net ad revenue whenever their agent is thinking, and advertisers get labelled, relevant suggestions inside AI answers.',
       'As product lead I shaped the product and its design system, with the component library and UI style as the core of the work.',
@@ -176,7 +218,7 @@ export const PROJECTS: Project[] = [
     team: ['Product lead (me)', 'Archived project'],
     links: [],
     logo: '/work/kili/logo.svg',
-    cover: { kind: 'kili', tagline: 'Earn back your inference costs', colors: { bg: '#050506', glyph: '#fafafa', text: '#fafafa', muted: '#a1a1aa', card: '#0f0f11', line: '#27272a', green: '#23be70', orange: '#e8743b' } },
+    cover: { bg: '#050506', fg: '#fafafa' },
     hero: { ratio: '16/9', src: '/work/kili/showcase.mp4', poster: '/work/kili/showcase-poster.webp', mock: 'video', alt: 'A showcase of the Kili dashboards in dark mode' },
     sections: [
       {
@@ -252,6 +294,9 @@ export const PROJECTS: Project[] = [
   },
   {
     ...placeholder('scribble', 'Scribble'),
+    did: 'Led product and designed both sides of an AI visibility platform.',
+    logo: '/work/scribble/logo.svg',
+    cover: { bg: '#cbf36c', fg: '#14180a' },
     summary: [
       'Scribble is a B2B startup product that gets brands cited in AI answers. Businesses audit where they are invisible, create content to close the gap, and pay a network of 50,000 creators to amplify it.',
       'It has two sides: a dashboard for businesses and an app for creators. As product lead I designed both and the whole workflow between them.',
@@ -259,7 +304,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     team: ['Product lead (me)', '2 Frontend developers', '1 Backend developer', 'Archived project'],
     links: [],
-    hero: { ratio: '16/10', note: 'The Scribble landing page hero' },
+    hero: { ratio: '16/9', src: '/work/scribble/showcase.mp4', poster: '/work/scribble/showcase-poster.webp', mock: 'video', alt: 'A walkthrough of the Scribble design' },
     sections: [
       {
         id: 'problem',
@@ -267,9 +312,9 @@ export const PROJECTS: Project[] = [
         heading: 'Customers ask AI first, and most brands are not in the answer',
         body: [
           'AI does not rank pages. It builds answers from citations: credible third-party sources that name your brand. A perfect site and strong domain authority can still be invisible to it.',
-          '60% of US adults now read AI-generated search answers (Pew, 2026), and a live exchange we tested appeared in just 2% of its buyers’ queries.',
+          '60% of US adults now read AI-generated search answers (Pew, 2026), and a live exchange we tested appeared in just 1% of its buyers’ queries.',
         ],
-        media: [[{ ratio: '16/9', note: 'The pitch deck problem slide' }]],
+        media: [[{ ratio: '16/9', note: 'The pitch deck problem slide', src: '/work/scribble/problem.webp', mock: 'cover', alt: 'A pitch deck slide: AI is 15% of search but only 1% of budgets' }]],
       },
       {
         id: 'research',
@@ -279,8 +324,8 @@ export const PROJECTS: Project[] = [
           'I started with user research and a competitor analysis. GEO has three jobs: monitor, audit and create content. The field crowds the first two, and Scribble is the only platform that also distributes with creators, who generate most of the AI mentions.',
         ],
         media: [
-          [{ ratio: '16/9', caption: 'Competitor analysis', note: 'The competitor table (Profound, Peec, daydream, Gushwork, CrowdReply)' }],
-          [{ ratio: '16/9', note: 'User research: the key insights or interview notes' }],
+          [{ ratio: '3040/1540', caption: 'Competitor analysis', note: 'The competitor table (Profound, Peec, daydream, Gushwork, CrowdReply)', src: '/work/scribble/rivals.webp', mock: 'art', alt: 'A table of what each competitor covers: Scribble is the only one with monitoring, audits, content, creators and ads' }],
+          [{ ratio: '1600/650', note: 'User research: the key insights or interview notes', src: '/work/scribble/research.svg', dark: '/work/scribble/research-dark.svg', mock: 'cover', alt: 'What search optimizers and brand managers want, and what each does next' }],
         ],
       },
       {
@@ -290,7 +335,7 @@ export const PROJECTS: Project[] = [
         body: [
           'A business audits the queries it is losing, generates citation-ready pages, and turns its biggest gaps into bounties. Creators pick up those bounties, write for the queries, and submit their links. The business pays only when AI cites the work.',
         ],
-        media: [[{ ratio: '16/9', note: 'The whole workflow diagram: business side, creator side and what passes between them' }]],
+        media: [[{ ratio: '1600/740', note: 'The whole workflow diagram: business side, creator side and what passes between them', src: '/work/scribble/workflow.svg', dark: '/work/scribble/workflow-dark.svg', mock: 'cover', alt: 'The workflow loop: audit, create, post a bounty, pick it up, submit a link, get cited, pay per citation' }]],
       },
       {
         id: 'business',
@@ -298,16 +343,16 @@ export const PROJECTS: Project[] = [
         heading: 'One dashboard for AI visibility',
         body: ['The business side tracks citation share by model, topic and time, shows who AI recommends instead of you, and turns gaps into content and campaigns.'],
         media: [
-          [{ ratio: '16/10', note: 'Overview: visibility by model, over time' }],
+          [{ ratio: '16/10', note: 'Overview: visibility by model, over time', src: '/work/scribble/overview.webp', mock: 'browser', alt: 'The overview: total visibility, a timeline and a score for each AI model' }],
           [
-            { ratio: '4/3', note: 'Queries insight: tracked queries and visibility' },
-            { ratio: '4/3', note: 'Competitor insight: who AI recommends instead of you' },
+            { ratio: '4/3', note: 'Queries insight: tracked queries and visibility', src: '/work/scribble/queries.webp', mock: 'browser-l', alt: 'Tracked queries beside the visibility of the selected one' },
+            { ratio: '4/3', note: 'Competitor insight: who AI recommends instead of you', src: '/work/scribble/competitors.webp', mock: 'browser-l', alt: 'A brand compared with a competitor across six AI models' },
           ],
           [
-            { ratio: '4/3', note: 'Conversation Radar: threads where your brand should appear' },
-            { ratio: '4/3', note: 'Content Hub: citation-ready pages' },
+            { ratio: '4/3', note: 'Conversation Radar: threads where your brand should appear', src: '/work/scribble/radar.webp', mock: 'browser-l', alt: 'Conversation Radar: unread threads by type and source' },
+            { ratio: '4/3', note: 'Content Hub: citation-ready pages', src: '/work/scribble/content-hub.webp', mock: 'browser-l', alt: 'The Content Hub: generated articles in batches' },
           ],
-          [{ ratio: '16/9', note: 'Managing a campaign and bounties, with submissions' }],
+          [{ ratio: '16/9', note: 'Managing a campaign and bounties, with submissions', src: '/work/scribble/campaign.webp', mock: 'browser', alt: 'Managing a campaign: brief, FAQs, platforms, categories and the budget left' }],
         ],
       },
       {
@@ -316,15 +361,15 @@ export const PROJECTS: Project[] = [
         heading: 'A separate app for the people who write',
         body: ['Creators see the open bounties, submit their posts from any social platform, and track what they have been paid for. It is a different audience with a different job, so it has its own, simpler interface, on desktop and on phones.'],
         media: [
-          [{ ratio: '16/10', note: 'Creator dashboard: open bounties' }],
+          [{ ratio: '16/10', note: 'Creator dashboard: open bounties', src: '/work/scribble/bounties.webp', mock: 'browser', alt: 'The creator dashboard: open bounties beside a leaderboard' }],
           [
-            { ratio: '4/3', note: 'A bounty in detail' },
-            { ratio: '4/3', note: 'Submit flow: paste a link, import from socials' },
+            { ratio: '4/3', note: 'A bounty in detail', src: '/work/scribble/bounty.webp', mock: 'browser-r', alt: 'A bounty in detail: the brief, the reward and where to submit' },
+            { ratio: '4/3', note: 'Submit flow: paste a link, import from socials', src: '/work/scribble/submit.webp', mock: 'browser-r', alt: 'The submit panel with a link pasted and a category chosen' },
           ],
           [
-            { ratio: '4/5', note: 'Mobile: home' },
-            { ratio: '4/5', note: 'Mobile: bounty' },
-            { ratio: '4/5', note: 'Mobile: submission' },
+            { ratio: '4/5', note: 'Mobile: home', src: '/work/scribble/phone-home.webp', mock: 'phone', alt: 'Open bounties on a phone' },
+            { ratio: '4/5', note: 'Mobile: bounty', src: '/work/scribble/phone-bounty.webp', mock: 'phone', alt: 'A bounty on a phone' },
+            { ratio: '4/5', note: 'Mobile: submission', src: '/work/scribble/phone-submit.webp', mock: 'phone', alt: 'Submitting an entry on a phone' },
           ],
         ],
       },
@@ -334,10 +379,10 @@ export const PROJECTS: Project[] = [
         heading: 'One component library behind both sides',
         body: ['Both products are built from the same component library, so the two sides feel related while staying different. It also covers the states in between: skeleton loading, onboarding walkthroughs, limit modals and emails.'],
         media: [
-          [{ ratio: '16/10', note: 'Component library overview' }],
+          [{ ratio: '3024/1745', note: 'Component library overview', src: '/work/scribble/components.webp', mock: 'cover', alt: 'Scribble components: gauges, timelines, stat cards, tags, tabs and buttons' }],
           [
-            { ratio: '4/3', note: 'Skeleton loading states' },
-            { ratio: '4/3', note: 'Onboarding walkthrough or checklist' },
+            { ratio: '4/3', note: 'Skeleton loading states', src: '/work/scribble/skeleton.webp', mock: 'browser-l', alt: 'The creator app while bounties load' },
+            { ratio: '4/3', note: 'Onboarding walkthrough or checklist', src: '/work/scribble/walkthrough.webp', mock: 'float', alt: 'The welcome walkthrough, on the step about analyzing queries' },
           ],
         ],
       },
@@ -345,20 +390,23 @@ export const PROJECTS: Project[] = [
         id: 'results',
         label: 'Results',
         heading: 'From invisible to recommended in 90 days',
-        body: ['For one live client, AI citation share grew from 2% to 20% across 25 priority queries and 5 models in three months. Across all clients, creators have had 6,000+ pieces cited across AI assistants.'],
-        media: [[{ ratio: '16/9', caption: 'Citation share over the first three months', note: 'The citation share chart from the case study' }]],
+        body: ['For one live client, AI citation share grew from 1% to 25% across 24 priority queries in three months. Across all clients, creators have had 6,000+ pieces cited across AI assistants.'],
+        media: [[{ ratio: '1600/660', caption: 'Citation share over the first three months', note: 'The citation share chart from the case study', src: '/work/scribble/results.svg', dark: '/work/scribble/results-dark.svg', mock: 'cover', alt: 'Citation share at the start, 1%, and in month three, 25%' }]],
       },
       {
         id: 'learnings',
         label: 'Learnings',
         heading: 'Designing for scale and for many personas',
         body: ['I learned to design for scale and for several kinds of people at once: businesses, creators and admins all use one product in different ways, so every decision had to hold up across all of them.'],
-        media: [[{ ratio: '16/9', note: 'The personas side by side: business, creator, admin' }]],
+        media: [[{ ratio: '1600/660', note: 'The personas side by side: business, creator, admin', src: '/work/scribble/personas.svg', dark: '/work/scribble/personas-dark.svg', mock: 'cover', alt: 'Three personas: business, creator and admin' }]],
       },
     ],
   },
   {
     ...placeholder('buidlerstribe', 'Buidlerstribe'),
+    did: 'Designed the UX and UI of a web3 incubator for founders, investors and programs.',
+    logo: '/work/buidlerstribe/logo.svg',
+    cover: { bg: '#ea0b69', fg: '#fff' },
     summary: [
       'Buidl.so by Buidlerstribe is a global, distributed web3 incubator and community that helps early-stage startups in their 0-1 journey. Startups that show progress get ecosystem benefits: knowledge, network and capital.',
       'I was the UX/UI designer, working on the information architecture and the UI for founders, investors and programs.',
@@ -366,7 +414,7 @@ export const PROJECTS: Project[] = [
     year: '2023–2024',
     team: ['UX/UI designer (me)', 'Archived project'],
     links: [],
-    hero: { ratio: '16/10', note: 'The Buidl.so landing page hero' },
+    hero: { ratio: '16/9', src: '/work/buidlerstribe/showcase.mp4', poster: '/work/buidlerstribe/showcase-poster.webp', mock: 'video', alt: 'A walkthrough of the Buidl.so design' },
     sections: [
       {
         id: 'purpose',
@@ -376,14 +424,14 @@ export const PROJECTS: Project[] = [
           'Founders post regular updates on their startup. The ones that show progress unlock credits for tools, introductions to mentors and investors, and places in programs and demo days.',
           'An "Ask" feature and Request-to-Connect gave them one place to find help with hiring, mentoring, networking and VC connections.',
         ],
-        media: [[{ ratio: '16/9', note: 'How it works: knowledge, network and capital for startups that show progress' }]],
+        media: [[{ ratio: '1224/1098', note: 'How it works: knowledge, network and capital for startups that show progress', src: '/work/buidlerstribe/offerings.webp', mock: 'cover', alt: 'The offerings: asks, programs, Request-to-Connect, tool credits and automated updates' }]],
       },
       {
         id: 'ia',
         label: 'Information architecture',
         heading: 'Mapping the ecosystem into one product',
         body: ['I organised the product around the startup feed and profile, the ecosystem (programs, credits, the tribe and requests for builders), and separate dashboards for investors and program managers.'],
-        media: [[{ ratio: '16/9', note: 'The information architecture: feed, profile, ecosystem and dashboards' }]],
+        media: [[{ ratio: '1520/690', note: 'The information architecture: feed, profile, ecosystem and dashboards', src: '/work/buidlerstribe/ia.svg', dark: '/work/buidlerstribe/ia-dark.svg', mock: 'cover', alt: 'The information architecture: startup, ecosystem, dashboards and account' }]],
       },
       {
         id: 'ui',
@@ -391,21 +439,21 @@ export const PROJECTS: Project[] = [
         heading: 'One interface for founders, investors and programs',
         body: ['I designed the screens for each audience across desktop, tablet and phone, along with the states in between: joining the tribe, empty and loading states, and errors.'],
         media: [
-          [{ ratio: '16/10', note: 'Startup feed on desktop' }],
+          [{ ratio: '16/10', note: 'Startup feed on desktop', src: '/work/buidlerstribe/feed.webp', mock: 'browser', alt: 'The startup feed with stats and a summary beside it' }],
           [
-            { ratio: '4/5', caption: 'Phone', note: 'Startup feed on phone' },
-            { ratio: '4/5', caption: 'Tablet', note: 'Startup feed on tablet' },
+            { ratio: '4/5', caption: 'Phone', note: 'Startup feed on phone', src: '/work/buidlerstribe/feed-phone.webp', mock: 'phone', alt: 'The startup feed on a phone' },
+            { ratio: '4/5', caption: 'Tablet', note: 'Startup feed on tablet', src: '/work/buidlerstribe/feed-tablet.webp', mock: 'browser', alt: 'The startup feed on a tablet' },
           ],
-          [{ ratio: '16/10', note: 'Ecosystem page: programs, credits and the tribe' }],
+          [{ ratio: '16/10', note: 'Ecosystem page: programs, credits and the tribe', src: '/work/buidlerstribe/ecosystem.webp', mock: 'browser', alt: 'The programs page: a featured program, search and program cards' }],
           [
-            { ratio: '4/3', note: 'Investor dashboard' },
-            { ratio: '4/3', note: 'Program dashboard' },
+            { ratio: '4/3', note: 'Investor dashboard', src: '/work/buidlerstribe/investor.webp', mock: 'browser-l', alt: 'The investor dashboard: top startups and their updates' },
+            { ratio: '4/3', note: 'Program dashboard', src: '/work/buidlerstribe/manager.webp', mock: 'browser-l', alt: 'The program manager dashboard: actions, startup insights and mentor distribution' },
           ],
-          [{ ratio: '16/9', note: 'Join Tribe flow' }],
+          [{ ratio: '1600/700', note: 'Join Tribe flow', src: '/work/buidlerstribe/join.webp', mock: 'cover', alt: 'Joining the tribe in three steps: join, share your expertise, get found' }],
           [
-            { ratio: '4/3', note: 'Empty state' },
-            { ratio: '4/3', note: 'Loading state' },
-            { ratio: '4/3', note: 'Error or access denied' },
+            { ratio: '4/3', note: 'Empty state', src: '/work/buidlerstribe/empty.webp', mock: 'float', alt: 'The empty updates state' },
+            { ratio: '4/3', note: 'Loading state', src: '/work/buidlerstribe/loading.webp', mock: 'browser', alt: 'The loading state' },
+            { ratio: '4/3', note: 'Error or access denied', src: '/work/buidlerstribe/denied.webp', mock: 'browser', alt: 'The access denied page' },
           ],
         ],
       },
@@ -414,7 +462,7 @@ export const PROJECTS: Project[] = [
         label: 'Results',
         heading: 'A growing ecosystem',
         body: ['The landing page reports 1,458+ startups, more than $3.37M in credits disbursed, 408+ value adders and 106+ asks fulfilled.'],
-        media: [[{ ratio: '16/5', note: 'The stats strip from the landing page' }]],
+        media: [[{ ratio: '2102/306', note: 'The stats strip from the landing page', src: '/work/buidlerstribe/stats.webp', mock: 'cover', alt: '1458+ startups, $3,371,996+ credits disbursed, 408+ value adders, 106+ asks fulfilled' }]],
       },
     ],
   },

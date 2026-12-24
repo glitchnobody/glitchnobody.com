@@ -9,9 +9,8 @@ State as of 2026-12-04. Everything below is committed on `main`.
   `{ ratio, src, mock, alt, note, caption?, w? }`; `mock` picks the frame in `MediaBox.tsx`
   (`browser | phone | float | cover | art | video | compare`).
 - Images and video: `public/work/kili/`.
-- Home-grid cover: `src/components/work/ProjectCover.tsx` (`cover.kind === 'kili'`), the glyph background
-  `src/components/work/MoneyGlyphs.tsx` (ported from `design176/kililanding` `MoneyNoiseBackground.tsx`), styles under
-  `/* the Kili cover */` at the end of `src/styles.css`. Colours and tagline are the `cover` field on the Kili entry.
+- Home-grid cover: the `kili` drawing in `src/components/work/ProjectCover.tsx`; its colours are the `cover` field on the
+  Kili entry.
 
 ## Boxes (numbers as shown on the page in dev)
 

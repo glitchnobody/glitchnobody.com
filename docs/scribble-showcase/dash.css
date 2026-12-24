@@ -1,0 +1,50 @@
+@font-face { font-family: Grotesk; src: url(assets/grotesk.woff2); font-weight: 300 700 }
+* { box-sizing: border-box; margin: 0 }
+body { background: #000; color: #fff; font: 400 15px/1.35 Grotesk; -webkit-font-smoothing: antialiased; height: 100vh; overflow: hidden }
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; outline: none }
+button { cursor: pointer } img { display: block; border-radius: 50%; object-fit: cover } .ic { flex: none; display: block }
+.app { display: grid; grid-template: 100vh / 270px 1fr }
+aside { background: #0a0a0a; border-right: 1px solid #1a1a1a; display: flex; flex-direction: column; padding: 12px 8px 0 }
+.brand { display: flex; gap: 10px; align-items: center; font-size: 17px; padding: 0 6px 22px } .brand img { border-radius: 0 }
+.find { border: 1px solid #353535; border-radius: 8px; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 8px; color: #92959b; background: #121212; margin-bottom: 18px }
+.grp { font-size: 12px; color: #a1a1a1; display: flex; justify-content: space-between; padding: 11px 4px 7px }
+.nav { display: flex; gap: 11px; align-items: center; height: 36px; padding: 0 5px; border-radius: 8px; color: #a1a1a1; font-size: 16px; margin-bottom: 3px } .nav .ic { color: #0059e6 }
+.nav.on { background: #1f1f1f; color: #fff }
+.beta { margin-left: auto; font-size: 11px; color: #0059e6; border: 1px solid #0059e6; border-radius: 20px; padding: 1px 8px }
+.acct { margin: auto -8px 0; background: #000; border-top: 1px solid #1a1a1a; height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 8px; font-size: 16px } .acct img { border-radius: 8px } .acct .ic { margin-left: auto; color: #a1a1a1 }
+main { display: flex; flex-direction: column; min-width: 0 }
+header { height: 57px; flex: none; background: #0a0a0a; border-bottom: 1px solid #1a1a1a; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: relative }
+header small { display: block; color: #a1a1a1; font-size: 12px } .me { background: #121212; border-radius: 8px; padding: 7px }
+.page { padding: 24px; flex: 1; min-height: 0; display: grid; gap: 22px; align-content: start }
+.card { background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 12px; padding: 18px }
+.row { display: flex; align-items: center; gap: 8px } .sp { justify-content: space-between } .mut { color: #a1a1a1 }
+h3 { font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 10px } h3 .ic { color: #353535 }
+.pill { background: #121212; border-radius: 8px; height: 30px; padding: 0 10px; display: inline-flex; gap: 8px; align-items: center; font-weight: 500; white-space: nowrap }
+.white { background: #eee; color: #121212 } .add { color: #0059e6; border: 1px solid #0059e6; border-radius: 8px; font-size: 12px; padding: 2px 8px; display: inline-flex; gap: 4px; align-items: center }
+.stack { display: flex } .stack > * { margin-right: -6px; border: 1px solid #0a0a0a }
+.mono { border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #000; flex: none }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px } .kpis .card { height: 132px; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 22px } .kpis big { font-size: 23px; font-weight: 500 }
+.two { display: grid; grid-template-columns: 340px 1fr; gap: 22px }
+.gauge { position: relative; width: 304px; margin: 12px auto 0 } .gauge b { position: absolute; inset: auto 0 34px; text-align: center; font-size: 28px } .gauge em { position: absolute; inset: auto 0 6px; text-align: center; font-style: normal; color: #4bae00; font-size: 13px }
+.arc { fill: none; stroke-width: 30; stroke-linecap: round; transition: stroke-dashoffset 1.1s cubic-bezier(.3,.8,.3,1) }
+.model { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center; margin-top: 12px } .model .row { font-size: 15px; margin-bottom: 4px }
+.up { color: #4bae00; font-size: 11px } .down { color: #dd443c; font-size: 11px } .down .ic { transform: rotate(180deg) } .up .ic, .down .ic { display: inline }
+.bars { display: flex; justify-content: space-between } .bars i { width: 3px; height: 16px; border-radius: 2px; background: #353535 } .bars i.f { animation: fill .25s both } @keyframes fill { from { background: #353535 } }
+.chart { position: relative } .chart text { fill: #a1a1a1; font: 12px Grotesk } .chart path { fill: none; stroke-width: 2; stroke-linejoin: round }
+.draw { stroke-dasharray: 1; animation: draw 1.2s cubic-bezier(.5,0,.2,1) both } @keyframes draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+.pop { animation: pop .25s both } @keyframes pop { from { opacity: 0 } }
+.tip { position: absolute; left: 0; top: 0; background: #121212; border: 1px solid #353535; border-radius: 10px; padding: 10px 12px; font-size: 13px; width: 170px; opacity: 0; transition: opacity .15s, transform .18s ease-out; pointer-events: none; z-index: 3 } .tip b { font-weight: 500; display: block; margin-bottom: 6px } .tip div { display: flex; align-items: center; gap: 7px; color: #a1a1a1; line-height: 1.6 } .tip i { width: 8px; height: 8px; border-radius: 50% } .tip span { margin-left: auto; color: #fff }
+.mrow { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 8px; border-radius: 4px } .mrow:nth-child(odd) { background: #000 } .dot { width: 13px; height: 13px; border-radius: 50% } .mrow span { margin-left: auto; color: #a1a1a1; background: #141414; border-radius: 4px; padding: 2px 10px; font-size: 13px }
+.tag { font-size: 14px; border-radius: 4px; padding: 2px 11px; background: #0a1c3a; color: #0059e6 } .tag.o { background: #3a2407; color: #ff8c00 } .tag.g { background: #17300a; color: #4bae00 } .tag.p { background: #3a0a20; color: #fd006e } .tag.n { background: #000; color: #a1a1a1 }
+.split { display: grid; grid-template-columns: 412px 1fr; padding: 0; overflow: hidden; height: calc(100vh - 105px) } .list { border-right: 1px solid #1a1a1a; overflow: hidden }
+.q { display: block; width: 100%; padding: 13px 14px; border-bottom: 1px solid #1a1a1a; color: #a1a1a1; font-size: 16px; transition: background .2s, color .2s } .q .row { margin-top: 9px } .q.on { background: #1f1f1f; color: #fff } .q:hover { color: #fff }
+.seg { background: #121212; border-radius: 8px; display: inline-flex; padding: 0 } .seg button { height: 30px; padding: 0 12px; border-radius: 8px; color: #a1a1a1; transition: background .2s, color .2s } .seg .on { background: #eee; color: #121212 }
+.bar { height: 20px; border-radius: 5px; background: repeating-linear-gradient(-45deg, #1f1f1f 0 4px, #171717 4px 8px); overflow: hidden; margin: 10px 0 16px } .bar i { display: block; height: 100%; background: #0059e6; border-radius: 5px; font: 500 13px/20px Grotesk; text-align: right; padding-right: 12px; transition: width .7s cubic-bezier(.3,.8,.3,1) }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px } hr { border: 0; border-top: 1px solid #1a1a1a }
+.src { display: grid; grid-template-columns: 1fr 90px 110px; padding: 9px 12px; border-top: 1px solid #1a1a1a; color: #a1a1a1 } .src.h { color: #fff; background: #121212; border-radius: 8px 8px 0 0; border: 0 }
+.menu { position: absolute; z-index: 9; background: #0a0a0a; border: 1px solid #353535; border-radius: 12px; padding: 6px; opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top; transition: opacity .16s, transform .2s cubic-bezier(.2,.9,.3,1); pointer-events: none } .open > .menu { opacity: 1; transform: none; pointer-events: auto }
+.menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 9px; border-radius: 8px; color: #a1a1a1; font-size: 15px } .menu button:hover, .menu button.on { background: #1f1f1f; color: #fff } .menu .ic { margin-left: auto; color: #0059e6 }
+.cmp { display: grid; grid-template-columns: 330px 1fr 1fr; gap: 38px } .radar { display: grid; grid-template-columns: 1fr 366px; gap: 18px; align-items: start }
+.conv { display: grid; grid-template-columns: 92px 1fr 40px; align-items: center; border-top: 1px solid #1a1a1a; height: 60px; color: #a1a1a1 } .conv.new { background: #121212; color: #fff } .conv > div:first-child { display: grid; justify-items: center; font-size: 12px; color: #a1a1a1; border-right: 1px solid #1a1a1a; height: 100%; align-content: center; gap: 2px } .conv p { padding-left: 14px } .conv .row { padding-left: 14px; font-size: 12px; margin-top: 3px } .conv .tag { font-size: 12px; padding: 1px 6px }
+.donut circle { fill: none; stroke-width: 15; stroke-linecap: round; transition: stroke-dasharray .8s cubic-bezier(.3,.8,.3,1), stroke-dashoffset .8s cubic-bezier(.3,.8,.3,1) }
+.fade { animation: fade .3s both } @keyframes fade { from { opacity: 0; transform: translateY(4px) } }

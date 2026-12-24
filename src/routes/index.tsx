@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import HeroScene, { RETURN_WIPE } from '../components/hero/HeroScene'
 import type { Stage } from '../components/hero/HeroScene'
@@ -7,8 +7,10 @@ import ThemeToggle from '../components/ThemeToggle'
 import ContactDialog from '../components/ContactDialog'
 import SiteNav from '../components/SiteNav'
 import { PROJECTS } from '../work/projects'
-import ProjectCover from '../components/work/ProjectCover'
-import { arrowUpRight, chevronDown, flask, instagram, linkedin, xLogo } from '../components/icons'
+import ProjectRow from '../components/work/ProjectRow'
+import Archive from '../components/work/Archive'
+import Footer, { SOCIALS } from '../components/Footer'
+import { chevronDown } from '../components/icons'
 
 export const Route = createFileRoute('/')({
   // the 3D model starts downloading with the page, not once the scene's code has loaded
@@ -20,6 +22,10 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
 const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2)
 
 const INTRO = 'I’m a product designer and developer with 6+ years of experience building experiences people want to keep coming back to.'
+const STACK = [
+  ['Design', 'Design systems · Micro-interactions · Branding · Figma · Illustrator'],
+  ['Code', 'Full-Stack · WebGL/GPU · Swift · React/RN · Procedural Visuals'],
+]
 const INTRO_BAND = 6 // letters in the coloured edge (blue, coral, amber) between the read and unread text
 
 function App() {
@@ -189,18 +195,14 @@ function App() {
           {/* id: the case studies' Home links come back here (scroll-mt clears the fixed header) */}
           <div id="projects" className="mt-16 grid scroll-mt-24 grid-cols-1 gap-10 text-left sm:mt-24 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-6 xl:grid-cols-[400px_minmax(0,1fr)]">
             <aside className="lg:sticky lg:top-24 lg:self-start">
-              {/* a social-profile card: cover, photo, socials and Contact (opens the composer), name, bio, live projects */}
+              {/* a social-profile card: cover, photo, socials and Contact (opens the composer), name, bio, stack */}
               <div className="profile project">
                 <div className="profile-cover" />
                 <div className="px-5 pb-6 sm:px-6">
                   <div className="flex items-start justify-between gap-3">
                     <img src="/profile.webp" alt="Siddhant Vij" width={96} height={96} className="profile-photo" />
                     <div className="mt-3 flex items-center gap-1">
-                      {[
-                        { href: 'https://x.com/glitchnobody', label: 'X', icon: xLogo },
-                        { href: 'https://www.linkedin.com/in/glitchnobody', label: 'LinkedIn', icon: linkedin },
-                        { href: 'https://www.instagram.com/glitch.nobody', label: 'Instagram', icon: instagram },
-                      ].map((s) => (
+                      {SOCIALS.map((s) => (
                         <a key={s.label} href={s.href} target="_blank" rel="noopener" aria-label={s.label} className="profile-social">
                           <Icon icon={s.icon} aria-hidden="true" />
                         </a>
@@ -215,46 +217,26 @@ function App() {
                     <span className="profile-badge" aria-hidden="true" />
                   </h2>
                   <p className="text-[15px] text-[var(--fg-3)]">@glitchnobody</p>
-                  <p className="mt-4 text-base leading-[1.9] text-[var(--fg-2)]">
-                    To view more projects take a look at the <a href="/work" className="text-link">All Work</a> page. Also take a look
-                    at the links below to view some selected live projects.
+                  <p className="mt-4 text-base leading-relaxed text-pretty text-[var(--fg-2)]">
+                    I specialize in planning and creating products by using design, motion and code.
                   </p>
+                  {STACK.map(([area, skills]) => (
+                    <div key={area} className="mt-4 text-[15px] leading-normal">
+                      <h3 className="font-semibold">{area}</h3>
+                      <p className="mt-1 text-pretty text-[var(--fg-3)]">{skills.replaceAll(' ·', '\u00a0·')}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
-              {/* selected live projects */}
-              <ul className="project mt-4 space-y-4 p-5 sm:p-6">
-                <li className="flex items-center gap-3">
-                  <span className="link-tile" aria-hidden="true">
-                    <Icon icon={flask} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <a href="https://labs.glitchnobody.com" target="_blank" rel="noopener" className="group flex items-center justify-between gap-2 font-semibold">
-                      <span className="group-hover:underline group-hover:underline-offset-4">glitchnobody/labs</span>
-                      <Icon icon={arrowUpRight} className="size-4 shrink-0 text-[var(--fg-3)] transition-colors group-hover:text-[var(--fg)]" aria-hidden="true" />
-                    </a>
-                    <p className="mt-0.5 text-[15px] text-[var(--fg-3)]">Experiments on UI, tools and more.</p>
-                  </div>
-                </li>
-              </ul>
             </aside>
-            {/* project placeholders: one column on phones; from 768px a 3-column grid where each row pairs a one-third
-                tile with a two-thirds one, alternating sides. The wide tile is 4:3 and sets the row's height */}
-            <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
-              {Array.from({ length: 6 }, (_, i) => {
-                const cls = `project aspect-[4/3] ${i % 4 === 1 || i % 4 === 2 ? 'md:col-span-2' : 'md:aspect-auto'}`
-                const pr = PROJECTS[i] // the sixth tile stays empty until there is a sixth project
-                return pr?.cover ? (
-                  <ProjectCover key={i} project={pr} className={cls} />
-                ) : pr ? (
-                  <Link key={i} to="/work/$project" params={{ project: pr.slug }} className={`${cls} project-link`}>
-                    {pr.title}
-                  </Link>
-                ) : (
-                  <div key={i} className={cls} />
-                )
-              })}
+            <div className="min-w-0 space-y-14 sm:space-y-16">
+              {PROJECTS.map((p) => (
+                <ProjectRow key={p.slug} project={p} />
+              ))}
             </div>
           </div>
+          <Archive />
+          <Footer />
         </div>
       </section>
       <ContactDialog />
